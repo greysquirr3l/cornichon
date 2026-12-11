@@ -471,11 +471,11 @@ mod tests {
 
     #[test]
     fn the_film_mix_keeps_the_katakana_to_a_minority() {
-        let katakana = FILM
-            .chars()
-            .filter(|ch| ('ｦ'..='ﾝ').contains(ch))
-            .count();
-        assert!(katakana * 3 < FILM.chars().count(), "the katakana are not a minority");
+        let katakana = FILM.chars().filter(|ch| ('ｦ'..='ﾝ').contains(ch)).count();
+        assert!(
+            katakana * 3 < FILM.chars().count(),
+            "the katakana are not a minority"
+        );
     }
 
     #[test]
