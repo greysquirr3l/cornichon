@@ -58,6 +58,17 @@
 
 ---
 
+# Toolkit
+
+- [Overview](./toolkit/overview.md)
+- [Palettes & colour](./toolkit/palettes.md)
+- [Motion](./toolkit/motion.md)
+- [Widgets](./toolkit/widgets.md)
+- [Text](./toolkit/text.md)
+- [Transitions](./toolkit/transitions.md)
+
+---
+
 # Project
 
 - [Architecture](./architecture.md)
