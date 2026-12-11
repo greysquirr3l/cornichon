@@ -1,5 +1,12 @@
 reference_projects/
-.vscode/
+
+# The editor settings are shared: they hold no machine-specific paths, so
+# every machine that opens the project gets the same rust-analyzer,
+# formatter and terminal setup. The MCP server list and the dated backups
+# are not: they name a tool on one machine and snapshot an older file.
+.vscode/mcp.json
+.vscode/*.bak*
+
 .claude/
 .coraline/
 target/
