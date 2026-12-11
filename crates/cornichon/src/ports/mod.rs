@@ -22,6 +22,7 @@
 //! pragmatic minimum that still respects the
 //! `src/{domain,ports,application,adapters}` layout standard.
 
+pub mod env;
 pub mod input;
 pub mod menu_event;
 pub mod render;

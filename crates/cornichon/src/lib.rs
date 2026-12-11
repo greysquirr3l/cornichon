@@ -60,14 +60,16 @@ pub mod domain;
 pub mod ports;
 
 pub use application::{
+    EditorAction, TextEditor, Toast, ToastKind, ToastStack,
     PermissionPrompt, PermissionPromptBuilder, ProjectPicker, ProjectPickerBuilder, SelectMenu,
     SelectMenuBuilder, ShortcutsGroup, ShortcutsItem, ShortcutsModal, ShortcutsModalBuilder,
     SlashMenu, SlashMenuBuilder, Spinner, SpinnerBuilder, filter_indices,
     forms::{Changed, FormEvent},
 };
 pub use domain::{
-    CLAUDE, CODEX, Cadence, Error, GROK, MenuAction, Result, Selection, SpinnerStyle, Theme, Tick,
-    UnknownSpinnerError,
+    AURORA, CLAUDE, CODEX, Cadence, ColorDepth, DAYLIGHT, Density, EMBER, Error, GROK, MONO,
+    MenuAction, Motion, PALETTES, Palette, Result, SYNTHWAVE, Selection, SpinnerStyle, TermEnv,
+    Theme, Tick, UnknownSpinnerError, VENOM, Wordmark,
     forms::{Checkbox, RadioGroup, TextInput},
     item::{AnnotatedItem, MenuItem},
 };
@@ -86,10 +88,20 @@ pub mod prelude {
             ShortcutsModalBuilder, SlashMenu, SlashMenuBuilder, Spinner, SpinnerBuilder,
             filter_indices,
             forms::{Changed, FormEvent},
+            EditorAction, TextEditor, ToastKind, ToastStack,
+        },
+        adapters::ratatui::{
+            bubble::{Bubble, BubbleRow, Side},
+            editor::EditorView,
+            keysheet::KeySheet,
+            pane::Pane,
+            splash::Splash,
+            toast::ToastView,
         },
         domain::{
-            CLAUDE, CODEX, Cadence, Error, GROK, MenuAction, Result, Selection, SpinnerStyle,
-            Theme, Tick,
+            AURORA, CLAUDE, CODEX, Cadence, ColorDepth, DAYLIGHT, Density, EMBER, Error, GROK,
+            MONO, MenuAction, Motion, PALETTES, Palette, Result, SYNTHWAVE, Selection,
+            SpinnerStyle, Theme, Tick, VENOM,
             forms::{Checkbox, RadioGroup, TextInput},
             item::{AnnotatedItem, MenuItem},
         },

@@ -16,10 +16,14 @@ categories.workspace = true
 ratatui = { workspace = true }
 crossterm = { workspace = true }
 thiserror = { workspace = true }
+unicode-width = { workspace = true }
+tachyonfx = { workspace = true, optional = true }
 
 [features]
 default = []
 async = []
+# Transition presets built on tachyonfx.
+fx = ["dep:tachyonfx"]
 
 [dev-dependencies]
 criterion = { version = "0.5", features = ["html_reports"] }

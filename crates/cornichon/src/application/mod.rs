@@ -13,11 +13,18 @@
 //!   `PermissionPrompt`, `ProjectPicker`, `SlashMenu`, `ShortcutsModal`).
 //! - [`spinner`]: the [`Spinner`](spinner::Spinner) state machine.
 //!   Sibling to `menu` because it isn't key-driven — it's clock-driven.
+//! - [`editor`]: [`TextEditor`](editor::TextEditor), a multi-line message box.
+//! - [`toast`]: [`ToastStack`](toast::ToastStack), short-lived notifications.
 
+pub mod editor;
 pub mod filter;
 pub mod forms;
 pub mod menu;
 pub mod spinner;
+pub mod toast;
+
+pub use editor::{EditorAction, TextEditor};
+pub use toast::{Toast, ToastKind, ToastStack};
 
 pub use filter::filter_indices;
 pub use menu::{
