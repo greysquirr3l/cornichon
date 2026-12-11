@@ -91,11 +91,14 @@ Feature flags are opt-in; nothing is on by default.
 | Feature | Enables                                                     |
 | ------- | ----------------------------------------------------------- |
 | `fx`    | `Transition` presets built on [tachyonfx](https://crates.io/crates/tachyonfx) |
-| `async` | Reserved; enables nothing yet                               |
+| `async` | `cornichon::ports::async_support` — an async-friendly event-loop helper built on `crossterm::event::EventStream` and `tokio::sync::mpsc::Receiver` |
 
 ```toml
-cornichon = { version = "0.2", features = ["fx"] }
+cornichon = { version = "0.2", features = ["fx", "async"] }
 ```
+
+Additional opt-in features (themed bundles, etc.) will land the same way —
+never default-on.
 
 [`cornichon::ports`]: https://docs.rs/cornichon/latest/cornichon/ports/index.html
 
@@ -179,9 +182,10 @@ Microsoft Teams, is built on it.
    internal layout is the standard
    `src/{domain,ports,application,adapters}`.
 
-5. **No runtime dependencies beyond ratatui + crossterm.** No async runtime,
-   no `Instant::now()` inside the library, no background threads. Spinners
-   are deterministic — the caller's event loop drives the ticks.
+5. **No runtime dependencies beyond ratatui + crossterm.** No `Instant::now()`
+   inside the library, no background threads. Spinners are deterministic —
+   the caller's event loop drives the ticks. (The opt-in `async` feature
+   adds async event-stream helpers; see [Install](#install).)
 
 ---
 
