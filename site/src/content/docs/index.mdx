@@ -7,11 +7,14 @@ hero:
   image:
     file: ../../assets/logo.svg
   actions:
+    # Starlight rewrites the links in content and in the sidebar, but the
+    # hero actions come from frontmatter and are used verbatim -- so these
+    # two carry the base path themselves.
     - text: Get started
-      link: /getting-started/introduction/
+      link: /cornichon/getting-started/introduction/
       icon: right-arrow
     - text: Install
-      link: /getting-started/install/
+      link: /cornichon/getting-started/install/
       icon: download
     - text: API reference
       link: https://docs.rs/cornichon

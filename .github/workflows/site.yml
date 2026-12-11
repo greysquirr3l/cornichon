@@ -181,3 +181,16 @@ jobs:
             echo "built output has no llm.txt" >&2
             exit 1
           fi
+
+          # A link that starts with "/" but not with the base path points at
+          # the root of the GitHub Pages site, where it 404s. Starlight
+          # rewrites the links in the content and in the sidebar, but the
+          # hero actions come from frontmatter and are used verbatim, so
+          # they are the one place that has to carry the base itself.
+          if grep -rhoE '(href|src)="/[^"]*"' dist --include='*.html' \
+               | grep -v '="/cornichon/' | grep -q .; then
+            echo "internal links without the /cornichon/ base path:" >&2
+            grep -rhoE '(href|src)="/[^"]*"' dist --include='*.html' \
+              | grep -v '="/cornichon/' | sort -u >&2
+            exit 1
+          fi
