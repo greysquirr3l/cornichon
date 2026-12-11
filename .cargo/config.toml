@@ -22,16 +22,6 @@
 [alias]
 l = ["clippy"]
 
-# Build, serve, and test the mdbook source under `./book`. The wrapper
-# binary lives at `tools/mdbook/`; it shells out to the externally-
-# installed `mdbook` binary, so we don't pull it in as a Rust dep.
-#
-# Usage:
-#   cargo book build     — mdbook build book
-#   cargo book serve     — mdbook serve book  (http://localhost:3000)
-#   cargo book test      — cargo test --workspace --doc
-#   cargo book all       — build + test (CI entry point)
-#
-# First-time setup: `cargo install mdbook --locked`
-book = ["run", "--manifest-path", "tools/mdbook/Cargo.toml", "--quiet", "--"]
+# The documentation site under `site/` is a Starlight app, not a Rust
+# crate, so it has no cargo alias. Run it with `pnpm --dir site dev`.
 

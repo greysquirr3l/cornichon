@@ -12,9 +12,7 @@
     "preview": "astro preview",
     "astro": "astro",
     "deploy": "bash scripts/deploy-docs.sh",
-    "deploy:dry": "bash scripts/deploy-docs.sh --no-push",
-    "deploy:book": "bash scripts/deploy-docs.sh --source-dir ../book/book --build-cmd \"mdbook build ../book\" --subdir cornichon-book --live-url https://greysquirr3l.github.io/cornichon-book/",
-    "deploy:book:dry": "bash scripts/deploy-docs.sh --no-push --source-dir ../book/book --build-cmd \"mdbook build ../book\" --subdir cornichon-book --live-url https://greysquirr3l.github.io/cornichon-book/"
+    "deploy:dry": "bash scripts/deploy-docs.sh --no-push"
   },
   "deploy-docs": {
     "pagesRepo": "../../../greysquirr3l.github.io",

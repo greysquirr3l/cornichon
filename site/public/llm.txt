@@ -1,0 +1,57 @@
+# cornichon
+
+> A terminal UI toolkit for Rust and ratatui — palettes, motion, splash
+> screens, toasts, chat bubbles, rich text and an editor — plus the menu
+> patterns of Claude Code, Codex and Grok.
+
+cornichon is a Rust crate for building terminal interfaces with `ratatui`.
+It packages three surfaces behind one dependency: a **toolkit** (the look
+and feel of a whole interface — palettes, motion, panes, toasts, rich text),
+a set of **menus** (slash-command palettes, permission prompts, project
+pickers, keyboard-shortcut modals), and an exhaustive catalog of **spinner
+styles**. Every widget is a total state machine: `update(KeyEvent)` returns
+a `MenuAction`, never a `Result`. The crate has no `unsafe` code, no I/O, and
+no runtime dependency beyond `ratatui` and `crossterm`.
+
+## Getting started
+- [Introduction](https://greysquirr3l.github.io/cornichon/getting-started/introduction/): What cornichon is, the three surfaces, and the design philosophy behind them.
+- [Install](https://greysquirr3l.github.io/cornichon/getting-started/install/): Add cornichon to a `Cargo.toml` and pick the feature flags.
+- [Quickstart](https://greysquirr3l.github.io/cornichon/getting-started/quickstart/): A working SlashMenu in about fifty lines of ratatui wiring.
+
+## Toolkit
+- [Overview](https://greysquirr3l.github.io/cornichon/toolkit/overview/): What the toolkit adds around the menus, and where each area lives.
+- [Palettes & colour](https://greysquirr3l.github.io/cornichon/toolkit/palettes/): Six bundled palettes, per-person colours, tints, and fitting colour to the terminal.
+- [Motion](https://greysquirr3l.github.io/cornichon/toolkit/motion/): Motion, density, and easing curves — every animation is a pure function of time.
+- [Widgets](https://greysquirr3l.github.io/cornichon/toolkit/widgets/): Pane, Splash, Toast, KeySheet, Bubble, and the paint helpers.
+- [Text](https://greysquirr3l.github.io/cornichon/toolkit/text/): Rich text that wraps without losing its marks, and the TextEditor.
+- [Transitions](https://greysquirr3l.github.io/cornichon/toolkit/transitions/): Transition presets on tachyonfx, behind the `fx` feature.
+
+## Widgets
+- [SlashMenu](https://greysquirr3l.github.io/cornichon/widgets/slash-menu/): A filterable `/command` palette, modelled on Claude Code's slash-command UI.
+- [SelectMenu](https://greysquirr3l.github.io/cornichon/widgets/select-menu/): A single-select list with hotkeys and substring filtering.
+- [PermissionPrompt](https://greysquirr3l.github.io/cornichon/widgets/permission-prompt/): The three-option permission chooser, with 1/2/3 hotkeys attached.
+- [ProjectPicker](https://greysquirr3l.github.io/cornichon/widgets/project-picker/): A project-directory chooser with a trailing custom option.
+- [ShortcutsModal](https://greysquirr3l.github.io/cornichon/widgets/shortcuts-modal/): A categorized, expandable keyboard-shortcuts modal.
+
+## Spinners
+- [Overview](https://greysquirr3l.github.io/cornichon/spinners/overview/): Cadence, tick, and the total-animation semantics behind them.
+- [Style catalog](https://greysquirr3l.github.io/cornichon/spinners/styles/): 61 deterministic animation styles across nine families.
+- [Animation timing](https://greysquirr3l.github.io/cornichon/spinners/animation/): Driving the spinner — `advance()` vs `tick_at()`, and clock sources.
+
+## Reference
+- [Themes](https://greysquirr3l.github.io/cornichon/themes/): The built-in CLAUDE, CODEX and GROK themes, and custom themes.
+- [Architecture](https://greysquirr3l.github.io/cornichon/architecture/): The layered layout, the pragmatic ratatui stance, and the conventions the crate holds itself to.
+- [Testing](https://greysquirr3l.github.io/cornichon/testing/): State-machine unit tests, buffer render tests, and the lint profile.
+
+## Contributing
+- [Widget cookbook](https://greysquirr3l.github.io/cornichon/contributing/cookbook/): Build a menu widget from scratch, end to end.
+- [Why no StatefulWidget?](https://greysquirr3l.github.io/cornichon/contributing/stateful/): Why the crate does not implement `StatefulWidget`.
+
+## Appendices
+- [Changelog](https://greysquirr3l.github.io/cornichon/appendices/changelog/): Release notes for cornichon.
+- [Roadmap](https://greysquirr3l.github.io/cornichon/appendices/roadmap/): The 15 milestones closed in the 0.1.0 release, grouped by area.
+
+## Crate
+- [docs.rs](https://docs.rs/cornichon): API reference for the published crate.
+- [crates.io](https://crates.io/crates/cornichon): The published package.
+- [Source](https://github.com/greysquirr3l/cornichon): The repository.

@@ -65,8 +65,8 @@ fn main() -> Result<(), cornichon::Error> {
 ```
 
 The full event-loop wiring (terminal setup, raw mode, alt-screen, render) is
-in the book — see **[Quickstart](book/book/quickstart.html)** for a complete
-~50-line example. The only "cornichon" lines you'll ever write are
+in the docs — see **[Quickstart](https://greysquirr3l.github.io/cornichon/getting-started/quickstart/)** for a
+complete ~50-line example. The only "cornichon" lines you'll ever write are
 `with_defaults()` / `menu.update(key)`; everything else is stock ratatui +
 crossterm. cornichon is a widget library, not a framework.
 
@@ -150,7 +150,7 @@ frame.render_widget(Pane::new(&palette, "Inbox").focused(true).block(), area);
 flow_border(frame.buffer_mut(), area, &palette, t, 1.0);
 ```
 
-See the [Toolkit chapters](book/src/toolkit/overview.md) of the book.
+See the [Toolkit chapters](https://greysquirr3l.github.io/cornichon/toolkit/overview/) of the documentation site.
 [boomslang](https://github.com/greysquirr3l/boomslang), a terminal client for
 Microsoft Teams, is built on it.
 
@@ -217,14 +217,14 @@ and `crossterm` directly. The "ports" are _type re-exports_ in
 `ratatui::widgets::WidgetRef` so the standard `frame.render_widget_ref(&menu, area)`
 call works without consumers naming ratatui types.
 
-See **[Architecture](book/book/architecture.html)** for the full design notes.
+See **[Architecture](https://greysquirr3l.github.io/cornichon/architecture/)** for the full design notes.
 
 ---
 
 ## Documentation
 
-- 📖 **[mdBook](book/book/introduction.html)** — tutorials, per-widget
-  references, theme gallery, spinner style catalog (61 styles).
+- 📖 **[Documentation site](https://greysquirr3l.github.io/cornichon/)** — tutorials, per-widget references,
+  theme gallery, spinner style catalog (61 styles).
 - 🦀 **[docs.rs/cornichon](https://docs.rs/cornichon)** — API reference.
 - 📚 **[Examples](#examples)** — six runnable demos — one per widget,
   the spinner showcase, and the toolkit showcase.

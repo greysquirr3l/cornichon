@@ -234,12 +234,18 @@ Themes flow through automatically — your renderer reads `self.theme()`
 and uses `fg`, `fg_dim`, `fg_muted`, `accent`, and `border` like every
 other widget. No special-casing needed.
 
-## 7. Book chapter
+## 7. Docs page
 
-`book/src/widgets/color-picker.md`:
+`site/src/content/docs/widgets/color-picker.md`:
 
 ```md
-# ColorPicker
+---
+title: `ColorPicker`
+description: `A list of named ANSI colors with a 4-cell preview swatch per row.`
+sidebar:
+  group: Widgets
+  order: 7
+---
 
 A list of named ANSI colors with a 4-cell preview swatch per row.
 
@@ -251,17 +257,16 @@ let mut p = ColorPicker::builder()
 \`\`\`
 ```
 
-Add the link to `book/src/SUMMARY.md` under the `Widgets` section.
+The sidebar autogenerates from the directory, so there is no index to update.
 
 ## 8. Verify
 
 ```bash
-cd /Users/ncampbell/Projects/rust/cornichon
 cargo l --workspace --all-targets   # strict lint profile
 cargo test --workspace               # unit + integration + doctest
-mdbook build book                    # book chapter renders cleanly
+pnpm --dir site build                # the docs page renders cleanly
 ```
 
-All four must exit 0 before opening the PR.
+All three must exit 0 before opening the PR.
 
 [`Widget for &Menu`]: https://docs.rs/ratatui/latest/ratatui/widgets/trait.Widget.html
