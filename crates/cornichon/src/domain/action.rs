@@ -7,7 +7,8 @@
 
 /// What a menu did in response to a key event.
 ///
-/// Constructed by [`crate::application::menu::*::update`] methods and matched
+/// Constructed by each menu's `update` method in [`crate::application::menu`]
+/// and matched
 /// on by the caller. The variants are deliberately flat — no nested state —
 /// because callers should be able to handle each case with a single arm.
 ///
@@ -46,7 +47,7 @@ pub enum MenuAction {
 
     /// The user activated an element that doesn't correspond to an item.
     ///
-    /// Used by [`PickerMenu`](crate::application::menu::picker::PickerMenu) when
+    /// Used by [`ProjectPicker`](crate::application::menu::picker::ProjectPicker) when
     /// the "custom" trailing option is chosen, and by
     /// [`ShortcutsModal`](crate::application::menu::shortcuts::ShortcutsModal)
     /// when its close button is activated.

@@ -1,4 +1,4 @@
-//! cornichon-shortcuts — demo of [`ShortcutsModal`](cornichon::ShortcutsModal).
+//! cornichon-shortcuts — demo of [`ShortcutsModal`].
 //!
 //! Run with: `cargo run -p cornichon-shortcuts`
 //!

@@ -6,9 +6,8 @@
 //!
 //! All errors are constructed from `MenuItem` boundary parsing — the rest of
 //! the library is total (returns `Option` or `MenuAction::None` instead of
-//! `Result`) so most consumers never need to handle [`Error`] at all.
-
-use thiserror::Error;
+//! `Result`) so most consumers never need to handle
+//! [`Error`] at all.
 
 /// Result alias for the cornichon crate.
 pub type Result<T> = core::result::Result<T, Error>;
@@ -20,7 +19,7 @@ pub type Result<T> = core::result::Result<T, Error>;
 /// [`AnnotatedItem`](crate::domain::item::AnnotatedItem)) once, at the
 /// adapter boundary, and the validated type is what flows through the rest of
 /// the system.
-#[derive(Debug, Error, PartialEq, Eq)]
+#[derive(Debug, thiserror::Error, PartialEq, Eq)]
 pub enum Error {
     /// A menu item's `name` field was empty.
     ///
@@ -51,7 +50,8 @@ pub enum Error {
     #[error("menu must have at least one item")]
     EmptyMenu,
 
-    /// A custom option for a [`PickerMenu`](crate::application::menu::picker::PickerMenu) was empty.
+    /// A custom option for a
+    /// [`ProjectPicker`](crate::application::menu::picker::ProjectPicker) was empty.
     #[error("picker custom-option label cannot be empty")]
     EmptyCustomLabel,
 }

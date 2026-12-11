@@ -101,7 +101,7 @@ impl MenuItem {
 
 /// A [`MenuItem`] with an additional right-aligned annotation column.
 ///
-/// Used by [`PickerMenu`](crate::application::menu::picker::PickerMenu) for
+/// Used by [`ProjectPicker`](crate::application::menu::picker::ProjectPicker) for
 /// rows like:
 /// ```text
 /// brainless    ~/dev/brainless           (current)

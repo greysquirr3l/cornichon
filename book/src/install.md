@@ -4,7 +4,7 @@ Add cornichon to your `Cargo.toml`:
 
 ```toml
 [dependencies]
-cornichon = "0.1"
+cornichon = "0.2"
 ratatui = "0.30"
 crossterm = "0.29"
 ```
@@ -16,9 +16,19 @@ but if you'd rather name ratatui directly in your own code, both work.
 
 ## Feature flags
 
-cornichon has no feature flags today. Future additions (themed bundles, async
-runtime support, etc.) will land as opt-in features rather than default-on
-behavior.
+Feature flags are opt-in; nothing is on by default.
+
+| Feature | Enables                                                   |
+| ------- | --------------------------------------------------------- |
+| `fx`    | `Transition` presets built on [tachyonfx]                 |
+| `async` | `cornichon::ports::async_support` — an async-friendly event-loop helper built on `crossterm::event::EventStream` and `tokio::sync::mpsc::Receiver` |
+
+```toml
+[dependencies]
+cornichon = { version = "0.2", features = ["fx"] }
+```
+
+[tachyonfx]: https://crates.io/crates/tachyonfx
 
 ## Versioning
 

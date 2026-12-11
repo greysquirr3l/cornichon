@@ -14,7 +14,7 @@
 /// The cursor is tracked as a *byte* offset into [`value`](Self::value) —
 /// not a grapheme-cluster index. For ASCII text the two are identical;
 /// for non-ASCII the byte position is sufficient because
-/// [`TextInput::insert_char`] and friends reject invalid byte offsets
+/// [`TextInput::insert`] and friends reject invalid byte offsets
 /// rather than panicking. The application layer's `update` is
 /// responsible for clamping to a valid char boundary before each
 /// mutation.

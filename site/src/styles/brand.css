@@ -1,0 +1,32 @@
+/*
+ * cornichon brand layer.
+ *
+ * Pickle green: the colour of a pickled cucumber, which is what the crate
+ * is named after. The accent carries links, buttons, and active nav.
+ * Two type weights, tight corners, hairline borders treated as rules.
+ */
+
+:root {
+	/* Typography. Inter for body and headings, JetBrains Mono for code. */
+	--sl-font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+	--sl-font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', 'Cascadia Code', Consolas, monospace;
+
+	/* Pickle green. Cucumber green for the accent, a paler green for the
+	   low/high ends Starlight uses for hover and emphasis states. */
+	--sl-color-accent-low: hsl(88, 45%, 92%);
+	--sl-color-accent: hsl(92, 52%, 33%);
+	--sl-color-accent-high: hsl(92, 55%, 24%);
+
+	/* Industrial: tight corners, dense line-height. */
+	--sl-border-radius-xs: 1px;
+	--sl-border-radius-sm: 2px;
+	--sl-border-radius-md: 2px;
+	--sl-border-radius-lg: 4px;
+}
+
+/* Dark mode: the accent lightens so it does not burn on a dark ground. */
+:root[data-theme='dark'] {
+	--sl-color-accent-low: hsl(92, 30%, 16%);
+	--sl-color-accent: hsl(92, 48%, 52%);
+	--sl-color-accent-high: hsl(92, 50%, 66%);
+}

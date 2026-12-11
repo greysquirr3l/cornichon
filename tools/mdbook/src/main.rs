@@ -168,9 +168,9 @@ fn run_cargo_doc() -> ExitCode {
     exit_from_status(status)
 }
 
-/// Map a child-process [`ExitStatus`] to an [`ExitCode`].
+/// Map a child-process [`std::process::ExitStatus`] to an [`ExitCode`].
 ///
-/// `ExitCode::from` only accepts `u8`, but [`ExitStatus::code`] returns
+/// `ExitCode::from` only accepts `u8`, but [`std::process::ExitStatus::code`] returns
 /// `Option<i32>`. This helper collapses both branches of `Option` and
 /// the full i32 range down to the binary result we actually care about
 /// for a CLI wrapper: success (`ExitCode::SUCCESS`) or failure

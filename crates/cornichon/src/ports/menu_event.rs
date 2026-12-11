@@ -2,7 +2,7 @@
 //!
 //! `MenuEvent` wraps both [`KeyEvent`] and [`MouseEvent`] so a single
 //! dispatch loop can drive a menu regardless of where events came from.
-//! Use [`MenuEvent::dispatch`] (or the inherent [`Menu::dispatch`]
+//! Use [`dispatch`] (or the [`MenuDispatch`] trait's own `dispatch`
 //! method) to send an event to any menu widget.
 //!
 //! [`KeyEvent`]: crate::ports::KeyEvent

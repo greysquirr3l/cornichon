@@ -1,0 +1,84 @@
+/*
+ * cornichon custom layer.
+ *
+ * The Starlight defaults are purple and Inter-everywhere. This file
+ * replaces the purple with pickle green, tightens the card grid, and
+ * gives code blocks the same treatment they get in the crate's own
+ * themes: a hairline border, sharp corners, a mono label.
+ *
+ * The accent colours themselves live in `brand.css`. This file is for
+ * the things Starlight does not expose a token for.
+ */
+
+/* === Hero ===
+   The landing page's headline and tagline carry the accent. */
+[data-has-hero] .hero h1 {
+	font-size: var(--sl-text-5xl);
+	font-weight: 700;
+	letter-spacing: -0.03em;
+}
+.hero .tagline {
+	color: var(--sl-color-gray-2);
+}
+
+/* === Card grid ===
+   Starlight cycles --sl-color-purple / orange / green / red / blue per
+   card. Override the cycle so every card uses the same neutral palette
+   with a pickle-green icon border. */
+.card,
+sl-card,
+.card-grid .card {
+	--sl-card-border: var(--sl-color-gray-5);
+	--sl-card-bg: var(--sl-color-gray-6);
+}
+.card .icon,
+.card [class*='icon'] {
+	border-color: var(--sl-color-accent) !important;
+	background-color: var(--sl-color-accent-low) !important;
+}
+.card .icon svg,
+.card [class*='icon'] svg {
+	color: var(--sl-color-accent) !important;
+}
+
+/* === Code blocks ===
+   Expressive Code draws the frame; these rules set the ground. */
+.expressive-code {
+	--ec-brdRad: 2px;
+}
+:root[data-theme='dark'] .expressive-code {
+	background-color: #11150f !important;
+}
+:root[data-theme='light'] .expressive-code {
+	background-color: #f7faf4 !important;
+}
+
+/* === Tables: engineering rules ===
+   A hairline box around the table, mono uppercase headers. */
+.sl-markdown-content table,
+.markdown table {
+	border: 1px solid var(--sl-color-gray-5);
+}
+.sl-markdown-content th,
+.markdown th {
+	font-family: var(--sl-font-mono);
+	font-size: var(--sl-text-xs);
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+	font-weight: 600;
+	border-bottom: 1px solid var(--sl-color-gray-4);
+}
+
+/* === Sidebar ===
+   The active entry is the accent, matching the crate's selection style. */
+.sidebar-content a[aria-current='page'] {
+	color: var(--sl-color-accent);
+	font-weight: 600;
+}
+
+/* === Site title: tighter === */
+.site-title,
+a.site-title {
+	font-weight: 600;
+	letter-spacing: -0.01em;
+}

@@ -1,4 +1,4 @@
-//! `WidgetRef` impl for [`SelectMenu`](crate::application::SelectMenu).
+//! `WidgetRef` impl for [`SelectMenu`].
 
 use crate::application::SelectMenu;
 use crate::ports::{Buffer, Rect, Widget};

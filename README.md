@@ -6,14 +6,15 @@
 [![License: MIT](https://img.shields.io/crates/l/cornichon)](LICENSE)
 [![Rust 1.96+](https://img.shields.io/badge/rust-1.96%2B-blue)](https://www.rust-lang.org)
 
-> Composable Rust library for terminal-UI menu patterns — slash-command
-> palettes, permission prompts, project pickers, keyboard-shortcut modals —
-> themed after Claude Code, Codex, and Grok CLI captures.
+> A beautiful, flexible terminal UI toolkit for Rust and [`ratatui`]: palettes,
+> motion, splash screens, toasts, chat bubbles, rich text and an editor — plus
+> the menu patterns of Claude Code, Codex and Grok.
 
-cornichon packages **two surfaces** behind a single dependency:
+cornichon packages **three surfaces** behind a single dependency:
 
 | Surface      | Widgets / Styles                                                                               |
 | ------------ | ---------------------------------------------------------------------------------------------- |
+| **Toolkit**  | `Palette` ×6, `Pane`, `Splash`, `ToastView`, `KeySheet`, `Bubble`, `TextEditor`, rich text, gradients, transitions |
 | **Menus**    | `SlashMenu`, `SelectMenu`, `PermissionPrompt`, `ProjectPicker`, `ShortcutsModal`               |
 | **Spinners** | 61 deterministic animation styles across dots, line, geometry, toggle, bounce, pulse, emoji, … |
 
@@ -75,7 +76,7 @@ crossterm. cornichon is a widget library, not a framework.
 
 ```toml
 [dependencies]
-cornichon = "0.1"
+cornichon = "0.2"
 ratatui = "0.30"
 crossterm = "0.29"
 ```
@@ -85,8 +86,19 @@ cornichon re-exports the `ratatui` / `crossterm` types it touches (`KeyEvent`,
 separate `use ratatui::…` for the common cases — but if you'd rather name
 ratatui directly in your own code, both work.
 
-No feature flags today. Future additions (themed bundles, async runtime
-support) will land as opt-in features rather than default-on behavior.
+Feature flags are opt-in; nothing is on by default.
+
+| Feature | Enables                                                     |
+| ------- | ----------------------------------------------------------- |
+| `fx`    | `Transition` presets built on [tachyonfx](https://crates.io/crates/tachyonfx) |
+| `async` | `cornichon::ports::async_support` — an async-friendly event-loop helper built on `crossterm::event::EventStream` and `tokio::sync::mpsc::Receiver` |
+
+```toml
+cornichon = { version = "0.2", features = ["fx", "async"] }
+```
+
+Additional opt-in features (themed bundles, etc.) will land the same way —
+never default-on.
 
 [`cornichon::ports`]: https://docs.rs/cornichon/latest/cornichon/ports/index.html
 
@@ -102,9 +114,47 @@ cargo run -p cornichon-choice      # PermissionPrompt
 cargo run -p cornichon-picker      # ProjectPicker with trailing "custom"
 cargo run -p cornichon-shortcuts   # ShortcutsModal
 cargo run -p cornichon-spinner     # 16 spinner styles animating at once
+cargo run -p cornichon-showcase    # the whole toolkit in one small app
 ```
 
 Press <kbd>q</kbd> or <kbd>Esc</kbd> in any demo to quit.
+
+---
+
+## Toolkit
+
+Everything around the menus that makes a terminal interface feel designed:
+
+- **Palettes.** Six complete palettes — `VENOM`, `SYNTHWAVE`, `AURORA`,
+  `EMBER`, `DAYLIGHT`, `MONO` — each with surfaces, three text tiers, accents,
+  status colours, a signature gradient and colours to tell people apart.
+  Custom ones are struct literals. 24-bit colour is mapped onto the
+  256-colour palette for terminals that need it.
+- **Motion.** Every animation is a pure function of time, and `Motion`
+  (full / reduced / off) is the user's say in how much moves.
+- **Widgets.** `Pane` with gradient titles and a border that flows round the
+  focused one; `Splash` with a block-letter wordmark (A–Z, 0–9) that decrypts
+  out of glyph rain; `ToastView`; `KeySheet`; chat `Bubble`s with rounded
+  caps; avatars, keycaps, mode pills and skeleton loaders.
+- **Text.** Rich text from HTML that wraps without losing its styling, and a
+  `TextEditor` whose `update` is total, like a menu's, with `:shortcode:`
+  emoji.
+- **Transitions.** Five [tachyonfx] presets behind the `fx` feature.
+
+```rust,ignore
+use cornichon::adapters::ratatui::{pane::Pane, paint::flow_border, splash::Splash};
+use cornichon::prelude::*;
+
+let palette = AURORA;
+frame.render_widget(Pane::new(&palette, "Inbox").focused(true).block(), area);
+flow_border(frame.buffer_mut(), area, &palette, t, 1.0);
+```
+
+See the [Toolkit chapters](book/src/toolkit/overview.md) of the book.
+[boomslang](https://github.com/greysquirr3l/boomslang), a terminal client for
+Microsoft Teams, is built on it.
+
+[tachyonfx]: https://github.com/ratatui/tachyonfx
 
 ---
 
@@ -132,9 +182,10 @@ Press <kbd>q</kbd> or <kbd>Esc</kbd> in any demo to quit.
    internal layout is the standard
    `src/{domain,ports,application,adapters}`.
 
-5. **No runtime dependencies beyond ratatui + crossterm.** No async runtime,
-   no `Instant::now()` inside the library, no background threads. Spinners
-   are deterministic — the caller's event loop drives the ticks.
+5. **No runtime dependencies beyond ratatui + crossterm.** No `Instant::now()`
+   inside the library, no background threads. Spinners are deterministic —
+   the caller's event loop drives the ticks. (The opt-in `async` feature
+   adds async event-stream helpers; see [Install](#install).)
 
 ---
 
@@ -175,8 +226,8 @@ See **[Architecture](book/book/architecture.html)** for the full design notes.
 - 📖 **[mdBook](book/book/introduction.html)** — tutorials, per-widget
   references, theme gallery, spinner style catalog (61 styles).
 - 🦀 **[docs.rs/cornichon](https://docs.rs/cornichon)** — API reference.
-- 📚 **[Examples](#examples)** — five runnable demos, one per widget
-  plus the spinner showcase.
+- 📚 **[Examples](#examples)** — six runnable demos — one per widget,
+  the spinner showcase, and the toolkit showcase.
 
 ---
 
@@ -185,6 +236,8 @@ See **[Architecture](book/book/architecture.html)** for the full design notes.
 - **Maintainer:** greysquirr3l
 - **Languages:** Rust (1.96 stable, edition 2024)
 - **License:** MIT
+- **Security:** see [`SECURITY.md`](SECURITY.md) for supported versions and
+  how to report a vulnerability privately.
 - **CI:** `cargo l --workspace --all-targets` + `cargo test --workspace` +
   `cargo deny check` on every PR.
 
