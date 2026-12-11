@@ -21,6 +21,7 @@ plan.toml
 PROGRESS.md
 .github/hooks/rtk-rewrite.json
 .DS_Store
+._*
 .github/copilot-instructions.md
 
 .mcp.json
