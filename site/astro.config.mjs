@@ -20,7 +20,7 @@ export default defineConfig({
 		starlight({
 			title: 'cornichon',
 			description:
-				'Composable Rust library for terminal-UI menu patterns — slash-command palettes, permission prompts, project pickers, keyboard-shortcut modals — themed after Claude Code, Codex, and Grok CLI captures.',
+				'A beautiful, flexible terminal UI toolkit for ratatui — palettes, motion, splash screens, toasts, chat bubbles, rich text, an editor — plus the menu patterns of Claude Code, Codex and Grok.',
 			logo: {
 				src: './public/logo.svg',
 				replacesTitle: false,
@@ -59,6 +59,10 @@ export default defineConfig({
 				{
 					label: 'Spinners',
 					items: [{ autogenerate: { directory: 'spinners' } }],
+				},
+				{
+					label: 'Toolkit',
+					items: [{ autogenerate: { directory: 'toolkit' } }],
 				},
 				{
 					label: 'Reference',

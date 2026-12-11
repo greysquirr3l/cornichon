@@ -30,18 +30,17 @@ the historical record of those items, grouped by area.
    total-`update` semantics, and the lint expectations enforced by
    CI.
 
-3. **Astro + Starlight → GitHub Pages deploy** —
-   [`site/`](https://github.com/greysquirr3l/cornichon/tree/main/site)
-   holds the documentation site; [`.github/workflows/site.yml`](https://github.com/greysquirr3l/cornichon/blob/main/.github/workflows/site.yml)
-   type-checks and builds it on every push to `main`, and the site
-   publishes to `greysquirr3l.github.io/cornichon/`.
+3. **mdbook → GitHub Pages deploy** —
+   [`.github/workflows/book.yml`](https://github.com/greysquirr3l/cornichon/blob/main/.github/workflows/book.yml)
+   builds the book with `mdbook build` and publishes to Pages on
+   every push to `main`.
 
 ---
 
 ## Documentation
 
 4. **Widget cookbook** —
-   [`site/src/content/docs/contributing/cookbook.md`](https://github.com/greysquirr3l/cornichon/blob/main/site/src/content/docs/contributing/cookbook.md)
+   [`book/src/contributing/cookbook.md`](https://github.com/greysquirr3l/cornichon/blob/main/book/src/contributing/cookbook.md)
    walks through authoring a new menu end-to-end: defining the
    domain item, wiring the state machine, implementing
    `Widget for &Menu`, and adding render tests.
@@ -52,7 +51,7 @@ the historical record of those items, grouped by area.
    under `cargo doc --no-deps --document-private-items`.
 
 6. **Why no `StatefulWidget?`** —
-   [`site/src/content/docs/contributing/stateful.md`](https://github.com/greysquirr3l/cornichon/blob/main/site/src/content/docs/contributing/stateful.md)
+   [`book/src/contributing/stateful.md`](https://github.com/greysquirr3l/cornichon/blob/main/book/src/contributing/stateful.md)
    documents the deliberate divergence from
    `ratatui::StatefulWidget`: cornichon's menus own their state and
    render via `frame.render_widget_ref(&menu, area)`, not the

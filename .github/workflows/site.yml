@@ -1,0 +1,190 @@
+# The site is a Starlight mirror of the mdBook under `book/`, with its own
+# pnpm lockfile and its own toolchain. Nothing else in CI touches it, which is
+# how a broken `astro.config.mjs` can reach Pages on its own.
+#
+# This workflow is the only thing that builds the site, so it is also the only
+# thing standing between a broken site config and a broken site.
+#
+# Note there is no `paths:` filter on the trigger. A path-filtered workflow
+# does not run at all when the filter does not match, so it reports no check
+# run — and a required status check that never reports blocks the merge
+# forever. The filter is applied to the build steps instead, so the job always
+# runs and always reports a result. That is what makes this usable as a
+# required check.
+name: site
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: site
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # The change detection below diffs against the merge base, so the
+          # base commit has to be present. Depth 0 is the only way to get it
+          # without a separate fetch step.
+          fetch-depth: 0
+
+      # The site is generated from the book, so a PR that touches neither
+      # `site/` nor `book/` cannot break the site build, and the
+      # expensive half of this job is skipped for it.
+      #
+      # The job still runs and still reports, so the check is present on every
+      # PR and can be required. Only the build steps are conditional.
+      - name: Detect site changes
+        id: filter
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_SHA: ${{ github.pull_request.base.sha }}
+          BEFORE_SHA: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          changed=false
+          case "${EVENT_NAME}" in
+            pull_request)
+              # Diff against the merge base rather than the tip of the base
+              # branch, so a PR that is behind main is judged on the changes it
+              # actually makes.
+              files=$(git diff --name-only "${BASE_SHA}...HEAD")
+              if grep -qE '^(site/|book/|\.github/workflows/site\.yml)' <<< "${files}"; then
+                changed=true
+              fi
+              ;;
+            push)
+              # `before` is the zero SHA on a branch's first push, where there
+              # is no parent to diff against. Treat that as changed.
+              if [ "${BEFORE_SHA}" = "0000000000000000000000000000000000000000" ]; then
+                changed=true
+              else
+                files=$(git diff --name-only "${BEFORE_SHA}...${GITHUB_SHA}")
+                if grep -qE '^(site/|book/|\.github/workflows/site\.yml)' <<< "${files}"; then
+                  changed=true
+                fi
+              fi
+              ;;
+            *)
+              # workflow_dispatch: build unconditionally.
+              changed=true
+              ;;
+          esac
+
+          echo "changed=${changed}" >> "${GITHUB_OUTPUT}"
+          echo "site files changed: ${changed}"
+
+      # corepack resolves the pnpm version from the `packageManager` field in
+      # site/package.json, so the version CI uses is the version a developer
+      # gets. Without that field corepack would pick a default and the lockfile
+      # could be written by a different major than the one that reads it.
+      #
+      # This runs before setup-node on purpose: setup-node's `cache: pnpm`
+      # shells out to `pnpm store path` to find the cache directory, so pnpm
+      # has to be on PATH already.
+      - name: Enable pnpm
+        if: steps.filter.outputs.changed == 'true'
+        run: corepack enable
+
+      # 22.23.4 is the floor astro 7 declares (`engines.node >= 22.23.4`),
+      # not the newest release. Pinning the floor means the site is proven to
+      # build on the oldest runtime it claims to support; a newer pin would
+      # pass here and fail for a contributor on the floor.
+      - uses: actions/setup-node@v4
+        if: steps.filter.outputs.changed == 'true'
+        with:
+          node-version: "22.23.4"
+          cache: pnpm
+          cache-dependency-path: site/pnpm-lock.yaml
+
+      # --frozen-lockfile fails when package.json and pnpm-lock.yaml disagree,
+      # which is the same guarantee the `clippy` job gets from `cargo fetch
+      # --locked`. Without it a stale lockfile is silently repaired by the
+      # install, and CI builds a dependency tree nobody committed.
+      - name: Install dependencies
+        if: steps.filter.outputs.changed == 'true'
+        working-directory: site
+        run: pnpm install --frozen-lockfile
+
+      # The site is generated from the book, so the two can drift: a chapter
+      # added to the book, or a line edited in it, does not reach the site
+      # until site/scripts/migrate-book.py has run against it. The site is
+      # deployed from a working tree, not from a commit, so nothing in CI
+      # would otherwise notice.
+      #
+      # This runs the migration and then checks whether it changed anything.
+      # A non-empty diff means the committed site content is behind the book,
+      # and the site that would be deployed is a stale mirror of it.
+      - name: Check the site mirrors the book
+        if: steps.filter.outputs.changed == 'true'
+        run: |
+          set -euo pipefail
+          python3 site/scripts/migrate-book.py
+          if [ -n "$(git status --porcelain site/src/content/docs)" ]; then
+            echo "site/src/content/docs is out of sync with book/src." >&2
+            echo "Run: python3 site/scripts/migrate-book.py" >&2
+            git --no-pager diff -- site/src/content/docs
+            git status --porcelain site/src/content/docs
+            exit 1
+          fi
+          echo "site content matches the book"
+
+      # Type-checks the .astro components. `astro build` does not do this, so
+      # without the separate step a bad prop type reaches the published site
+      # and only shows up at runtime in a browser.
+      - name: Type-check
+        if: steps.filter.outputs.changed == 'true'
+        working-directory: site
+        run: pnpm exec astro check
+
+      - name: Build
+        if: steps.filter.outputs.changed == 'true'
+        working-directory: site
+        run: pnpm build
+
+      # The build succeeding is not the same as the site being complete. A
+      # missing page still produces a green build — starlight only renders
+      # the pages it finds. This asserts the built output has the expected
+      # shape, so a renamed content file is caught here rather than as a 404 on
+      # the live site.
+      - name: Verify output
+        if: steps.filter.outputs.changed == 'true'
+        working-directory: site
+        run: |
+          set -euo pipefail
+          pages=$(find dist -name 'index.html' | wc -l | tr -d ' ')
+          echo "built ${pages} page(s)"
+
+          if [ "${pages}" -lt 20 ]; then
+            echo "expected at least 20 pages, found ${pages}" >&2
+            exit 1
+          fi
+
+          # The site is deployed under a base path, so the built HTML must
+          # reference it. A build that drops `base` produces links that 404
+          # from the root of the GitHub Pages site.
+          if ! grep -rq '/cornichon/' dist/index.html; then
+            echo "built HTML does not reference the /cornichon/ base path" >&2
+            exit 1
+          fi
+
+          # The toolkit chapters are the point of the 0.2.0 site. A build that
+          # silently drops them is green and wrong.
+          for page in toolkit/overview toolkit/palettes toolkit/motion toolkit/widgets toolkit/text toolkit/transitions; do
+            if [ ! -f "dist/${page}/index.html" ]; then
+              echo "missing built page: ${page}" >&2
+              exit 1
+            fi
+          done
