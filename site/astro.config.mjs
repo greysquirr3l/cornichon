@@ -22,7 +22,7 @@ export default defineConfig({
 			description:
 				'A beautiful, flexible terminal UI toolkit for ratatui — palettes, motion, splash screens, toasts, chat bubbles, rich text, an editor — plus the menu patterns of Claude Code, Codex and Grok.',
 			logo: {
-				src: './public/logo.svg',
+				src: './src/assets/logo.svg',
 				replacesTitle: false,
 			},
 			favicon: '/favicon.svg',

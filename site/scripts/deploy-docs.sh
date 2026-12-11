@@ -68,8 +68,6 @@ SOURCE_REPO="${SOURCE_REPO:-$SOURCE_REPO_DEFAULT}"
 
 REBUILD=0
 SKIP_BUILD=0
-SOURCE_DIR="dist"
-BUILD_CMD="pnpm build"
 NO_PUSH=0
 NO_POLL=0
 COMMIT_MESSAGE=""
@@ -83,12 +81,8 @@ Usage: $(basename "$0") [flags]
   --live-url URL       URL to poll for live verification (default: $LIVE_URL_DEFAULT)
   --source-repo OWNER/REPO
                        source repo, used in the deploy commit message
-  --rebuild            force a fresh build even if the source dir is fresh
-  --skip-build         skip the build step (use the existing build as-is)
-  --source-dir PATH    directory to publish, relative to the site dir
-                       (default: dist)
-  --build-cmd CMD      command that produces --source-dir
-                       (default: pnpm build)
+  --rebuild            force a fresh build even if dist/ is fresh
+  --skip-build         skip the build step (use the existing dist/ as-is)
   --no-push            stage the changes but neither commit nor push; leaves the
                        clone dirty so a later real run deploys them
   --no-poll            do not poll the live URL after pushing
@@ -107,8 +101,6 @@ while [ $# -gt 0 ]; do
     --live-url)      LIVE_URL="$2"; shift 2 ;;
     --source-repo)   SOURCE_REPO="$2"; shift 2 ;;
     --rebuild)       REBUILD=1; shift ;;
-    --source-dir)     SOURCE_DIR="$2"; shift 2 ;;
-    --build-cmd)      BUILD_CMD="$2"; shift 2 ;;
     --skip-build)    SKIP_BUILD=1; shift ;;
     --no-push)       NO_PUSH=1; shift ;;
     --no-poll)       NO_POLL=1; shift ;;
@@ -132,40 +124,17 @@ TARGET_DIR="$PAGES_REPO/$SUBDIR"
 mkdir -p "$TARGET_DIR"
 
 # ---- build -------------------------------------------------------------------------
-# The source directory is resolved against the site dir, so it can be given
-# as a relative path (`../book/book`) or an absolute one. The build command
-# runs from the site dir too, which is where `pnpm build` expects to be, and
-# where `mdbook build ../book` expects to be as well.
-#
-# The directory is allowed not to exist yet: on a first run the build is what
-# creates it. It has to exist once the build is done, though — a build that
-# produced nothing must be an error rather than an empty deploy.
-resolve_source() {
-  ( cd "$SITE_DIR" && cd "$SOURCE_DIR" 2>/dev/null && pwd )
-}
-
 if [ "$SKIP_BUILD" = "1" ]; then
-  SOURCE_PATH="$(resolve_source)" || {
-    echo "error: --source-dir '$SOURCE_DIR' does not exist under $SITE_DIR" >&2
-    exit 1
-  }
-  echo "==> skipping build (using existing $SOURCE_DIR/)"
+  echo "==> skipping build (using existing dist/)"
+elif [ "$REBUILD" = "1" ] || [ ! -d dist ] || [ -z "$(ls -A dist 2>/dev/null)" ]; then
+  echo "==> building..."
+  pnpm build || exit 3
 else
-  SOURCE_PATH="$(resolve_source || true)"
-  if [ "$REBUILD" = "1" ] || [ -z "$SOURCE_PATH" ] || [ -z "$(ls -A "$SOURCE_PATH" 2>/dev/null)" ]; then
-    echo "==> building..."
-    ( cd "$SITE_DIR" && eval "$BUILD_CMD" ) || exit 3
-    SOURCE_PATH="$(resolve_source)" || {
-      echo "error: the build did not produce '$SOURCE_DIR'" >&2
-      exit 3
-    }
-  else
-    echo "==> using existing $SOURCE_DIR/ (pass --rebuild to force a fresh build)"
-  fi
+  echo "==> using existing dist/ (pass --rebuild to force a fresh build)"
 fi
 
 # ---- rsync -------------------------------------------------------------------------
-echo "==> syncing $SOURCE_DIR/ into $TARGET_DIR"
+echo "==> syncing dist/ into $TARGET_DIR"
 # --checksum is not optional here. rsync's default quick check compares size and
 # mtime, so a rebuilt page with unchanged byte length and a mtime that landed in
 # the same second is skipped as "identical" — the deploy then commits a tree
@@ -173,7 +142,7 @@ echo "==> syncing $SOURCE_DIR/ into $TARGET_DIR"
 # publish exactly what was built, so pay for a content comparison.
 rsync -av --delete --checksum --exclude='.git' \
   --exclude='.DS_Store' \
-  "$SOURCE_PATH/" "$TARGET_DIR/" || exit 4
+  "$SITE_DIR/dist/" "$TARGET_DIR/" || exit 4
 
 # ---- commit + push ----------------------------------------------------------------
 cd "$PAGES_REPO"
@@ -250,12 +219,12 @@ esac
 
 if [ -n "$DIST_REL" ]; then
     CANDIDATES=(
-        "$SOURCE_PATH/$DIST_REL/index.html"
-        "$SOURCE_PATH/$DIST_REL.html"
-        "$SOURCE_PATH/$DIST_REL"
+        "$SITE_DIR/dist/$DIST_REL/index.html"
+        "$SITE_DIR/dist/$DIST_REL.html"
+        "$SITE_DIR/dist/$DIST_REL"
     )
 else
-    CANDIDATES=("$SOURCE_PATH/index.html")
+    CANDIDATES=("$SITE_DIR/dist/index.html")
 fi
 
 LOCAL_PAGE=""

@@ -15,7 +15,16 @@ Versioning].
 
 ## [Unreleased]
 
-No changes yet.
+### Changed
+
+- **The mdBook is retired.** The Starlight site at
+  <https://greysquirr3l.github.io/cornichon/> is the only published
+  documentation surface. The `book/` tree, the mdBook build workflow, the
+  `tools/mdbook` wrapper, and the script that copied the book's chapters
+  into the site are all gone; the pages under
+  `site/src/content/docs/` are edited directly now.
+- `CHANGELOG.md` is a real file again, rather than a symlink into the
+  deleted book tree.
 
 ## [0.2.0] — 2026-12-11
 

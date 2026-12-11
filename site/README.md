@@ -3,10 +3,59 @@
 Astro + Starlight site for cornichon. Deployed to
 [greysquirr3l.github.io/cornichon](https://greysquirr3l.github.io/cornichon).
 
-The site is a **mirror of the book** under [`../book`](../book). The mdBook
-tree is the source; `scripts/migrate-book.py` rewrites it into Starlight's
-content-collection layout. A change to `book/src` is not live on the site
-until that script has run and the site has been deployed.
+This is the only published documentation surface for cornichon. It used to
+mirror an mdBook tree under [`../book`](../book); the book has been retired
+and the pages under `src/content/docs/**` are now the source of truth. A
+change to a page is not live until the site has been deployed.
+
+## Content
+
+Pages live in `src/content/docs/**`, one Markdown file per route. Each one
+carries its own frontmatter:
+
+```yaml
+---
+title: "The toolkit"
+description: "What the toolkit adds around the menus, and where each area lives."
+sidebar:
+  group: Toolkit
+  order: 1
+---
+```
+
+`title` is the H1 the page renders, and `description` is what the sidebar
+and the search index show. `sidebar.group` is the section it appears under
+and `sidebar.order` is its position within that section -- both are read by
+the sidebar in [`astro.config.mjs`](./astro.config.mjs), which
+autogenerates each group from its directory. Adding a page means adding a
+file, not editing the config.
+
+Internal links are extensionless, the way Starlight serves them:
+`[the install page](../getting-started/install/)` from
+`src/content/docs/widgets/`. A `.md` extension in a link will 404.
+
+The site is deployed from a working tree, not from a commit, so nothing
+upstream checks that the pages are complete. CI checks that the build
+succeeds and that the built output has the expected shape -- see
+[`../.github/workflows/site.yml`](../.github/workflows/site.yml).
+
+The changelog is the one page with a second home: it is also
+[`CHANGELOG.md`](../CHANGELOG.md) at the repository root, which is what GitHub
+and crates.io show. The two copies have to match, so
+[`scripts/check-changelog.py`](./scripts/check-changelog.py) compares them and
+CI runs it:
+
+```bash
+python3 site/scripts/check-changelog.py
+```
+
+## llm.txt
+
+`public/llm.txt` is a flat, plain-Markdown index of the site, one section per
+top-level area, with a link and a one-line description for every page. It is
+what LLMs and tooling read when they want the shape of the documentation
+without scraping the HTML. It is hand-authored, so it needs editing by hand
+when a page is added or moved.
 
 ## Develop
 
@@ -27,31 +76,17 @@ pnpm build        # outputs to ./dist
 pnpm preview      # serve dist locally
 ```
 
-CI builds this on every PR that touches `site/` or `book/` -- see
+CI builds this on every PR that touches `site/` -- see
 [`../.github/workflows/site.yml`](../.github/workflows/site.yml). It also runs
-`astro check`, which the build does not do on its own, and it checks that the
-committed site content still matches the book, so the site cannot silently
-drift behind it.
-
-## Sync the book
-
-```bash
-python3 site/scripts/migrate-book.py
-```
-
-Run from the repository root. It rewrites `book/src/**` into
-`site/src/content/docs/**`, adds the Starlight frontmatter, drops the leading
-`# Heading`, converts mdBook code-fence attributes to plain Shiki languages,
-and rewrites internal `./x.md` links to extensionless URLs. A `.md` file under
-`site/src/content/docs` with no entry in the script's `PAGES` map is stale and
-is pruned, so renaming or deleting a book page does not leave an orphan
-behind.
+`astro check`, which the build does not do on its own, and it verifies the
+built output has the expected shape: at least twenty pages, the `/cornichon/`
+base path in the HTML, the six toolkit chapters, and `llm.txt`.
 
 ## Deploy
 
 ```bash
-pnpm run deploy         # the site, to cornichon/
-pnpm run deploy:book    # the book, to cornichon-book/
+pnpm run deploy      # the site, to cornichon/
+pnpm run deploy:dry  # stage the deploy without committing or pushing
 ```
 
 Both use the deploy script in [scripts/deploy-docs.sh](./scripts/deploy-docs.sh).
@@ -61,10 +96,6 @@ configured subdirectory of the working gh-pages clone, commits, pushes, and
 then polls the live URL until it serves the content just pushed -- not merely
 until it answers `200`, since a CDN still carrying the previous deploy answers
 `200` immediately and would report success on a stale site.
-
-The book is a separate invocation because it is a separate artifact: mdbook
-builds to `book/book/`, and the site builds to `site/dist/`. `--source-dir`
-and `--build-cmd` are what let one script publish either.
 
 Useful flags:
 
@@ -77,8 +108,6 @@ Useful flags:
 | `--message MSG`     | override the auto-generated commit message          |
 | `--subdir NAME`     | override the target subdir in the pages repo        |
 | `--pages-repo PATH` | override the path to the gh-pages clone             |
-| `--source-dir PATH` | the directory to publish (default: `dist`)          |
-| `--build-cmd CMD`   | the command that produces it (default: `pnpm build`) |
 
 ### First-time setup
 
@@ -99,20 +128,19 @@ Astro emits its bundled JS/CSS (the `_astro/` directory). Without
 
 ### Pages-source conflict
 
-GitHub Pages can only have one source per URL. While
-`greysquirr3l/cornichon` has Pages enabled, its Pages config shadows the
-user-pages repo and the site deployed at
+GitHub Pages can only have one source per URL. A repository's own Pages site
+is served at `https://greysquirr3l.github.io/<repo-name>/`, and it shadows
+the user-pages repo at that path. So while `greysquirr3l/cornichon` has
+Pages enabled, the site deployed at
 `https://greysquirr3l.github.io/cornichon/` is not served -- even though the
 files are in the repo and the build is "built".
 
-The deploy script detects this state on the fourth 404 attempt and tells you
-to run:
+The repository's Pages config is therefore deleted, and it must stay deleted:
 
 ```bash
 gh api -X DELETE repos/greysquirr3l/cornichon/pages
 ```
 
-This is reversible from the repo's Settings -> Pages page. The book is
-published the same way, under `cornichon-book/`, for the same reason: a
-repository's own Pages site is served at `/<repo-name>/`, so it cannot also
-host the user-pages subfolder of the same name.
+Re-enabling it in the repo's Settings -> Pages page would take the URL back
+and the site would stop being served. The deploy script detects this state on
+the fourth 404 attempt and says so.

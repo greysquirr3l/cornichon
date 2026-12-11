@@ -1,40 +1,60 @@
 ---
-title: Welcome to Starlight
-description: Get started building your docs site with Starlight.
-template: splash # Remove or comment out this line to display the site sidebar on this page.
+title: cornichon
+description: A beautiful, flexible terminal UI toolkit for ratatui — palettes, motion, splash screens, toasts, chat bubbles, rich text, an editor — plus the menu patterns of Claude Code, Codex and Grok.
+template: splash
 hero:
-  tagline: Congrats on setting up a new Starlight project!
+  tagline: A beautiful, flexible terminal UI toolkit for ratatui.
   image:
-    file: ../../assets/houston.webp
+    file: ../../assets/logo.svg
   actions:
-    - text: Example Guide
-      link: /guides/example/
+    - text: Get started
+      link: /getting-started/introduction/
       icon: right-arrow
-    - text: Read the Starlight docs
-      link: https://starlight.astro.build
+    - text: Install
+      link: /getting-started/install/
+      icon: download
+    - text: API reference
+      link: https://docs.rs/cornichon
       icon: external
       variant: minimal
 ---
 
 import { Card, CardGrid } from '@astrojs/starlight/components';
 
-## Next steps
+cornichon is a Rust crate for building terminal interfaces with `ratatui`.
+It packages three surfaces behind one dependency, and every widget is a total
+state machine: `update(KeyEvent)` returns a `MenuAction`, never a `Result`.
+No `unsafe`, no I/O, and no runtime dependency beyond `ratatui` and
+`crossterm`.
+
+## Three surfaces
 
 <CardGrid stagger>
-	<Card title="Update content" icon="pencil">
-		Edit `src/content/docs/index.mdx` to see this page change.
+	<Card title="Toolkit" icon="rocket">
+		Palettes, motion, splash screens, toasts, chat bubbles, rich text and a
+		text editor — the look and feel of a whole terminal interface.
 	</Card>
-	<Card title="Change page layout" icon="document">
-		Delete `template: splash` in `src/content/docs/index.mdx` to display a
-		sidebar on this page.
+	<Card title="Menus" icon="list-format">
+		Slash-command palettes, permission prompts, project pickers and
+		keyboard-shortcut modals, modelled on Claude Code, Codex and Grok.
 	</Card>
-	<Card title="Add new content" icon="add-document">
-		Add Markdown or MDX files to `src/content/docs` to create new pages.
+	<Card title="Spinners" icon="random">
+		61 deterministic animation styles across nine families, every one a pure
+		function of time.
 	</Card>
-	<Card title="Configure your site" icon="setting">
-		Edit your `sidebar` and other config in `astro.config.mjs`.
+</CardGrid>
+
+## Start here
+
+<CardGrid>
+	<Card title="Quickstart" icon="open-book">
+		A working SlashMenu in about fifty lines of ratatui wiring, end to end.
 	</Card>
-	<Card title="Read the docs" icon="open-book">
-		Learn more in [the Starlight Docs](https://starlight.astro.build/).
+	<Card title="Install" icon="setting">
+		Add cornichon to your `Cargo.toml` and pick the feature flags.
+	</Card>
+	<Card title="The crate" icon="github">
+		`cornichon` on crates.io, the API reference on docs.rs, and the source
+		on GitHub.
 	</Card>
 </CardGrid>

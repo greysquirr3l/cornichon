@@ -1,6 +1,6 @@
-# The site is a Starlight mirror of the mdBook under `book/`, with its own
-# pnpm lockfile and its own toolchain. Nothing else in CI touches it, which is
-# how a broken `astro.config.mjs` can reach Pages on its own.
+# The documentation site, a Starlight app under `site/`, with its own pnpm
+# lockfile and its own toolchain. Nothing else in CI touches it, which is how
+# a broken `astro.config.mjs` can reach the published site on its own.
 #
 # This workflow is the only thing that builds the site, so it is also the only
 # thing standing between a broken site config and a broken site.
@@ -40,9 +40,8 @@ jobs:
           # without a separate fetch step.
           fetch-depth: 0
 
-      # The site is generated from the book, so a PR that touches neither
-      # `site/` nor `book/` cannot break the site build, and the
-      # expensive half of this job is skipped for it.
+      # A PR that does not touch `site/` or the root changelog cannot break
+      # the site build, so the expensive half of this job is skipped for it.
       #
       # The job still runs and still reports, so the check is present on every
       # PR and can be required. Only the build steps are conditional.
@@ -61,7 +60,7 @@ jobs:
               # branch, so a PR that is behind main is judged on the changes it
               # actually makes.
               files=$(git diff --name-only "${BASE_SHA}...HEAD")
-              if grep -qE '^(site/|book/|\.github/workflows/site\.yml)' <<< "${files}"; then
+              if grep -qE '^(site/|CHANGELOG\.md|\.github/workflows/site\.yml)' <<< "${files}"; then
                 changed=true
               fi
               ;;
@@ -72,7 +71,7 @@ jobs:
                 changed=true
               else
                 files=$(git diff --name-only "${BEFORE_SHA}...${GITHUB_SHA}")
-                if grep -qE '^(site/|book/|\.github/workflows/site\.yml)' <<< "${files}"; then
+                if grep -qE '^(site/|CHANGELOG\.md|\.github/workflows/site\.yml)' <<< "${files}"; then
                   changed=true
                 fi
               fi
@@ -118,28 +117,14 @@ jobs:
         working-directory: site
         run: pnpm install --frozen-lockfile
 
-      # The site is generated from the book, so the two can drift: a chapter
-      # added to the book, or a line edited in it, does not reach the site
-      # until site/scripts/migrate-book.py has run against it. The site is
-      # deployed from a working tree, not from a commit, so nothing in CI
-      # would otherwise notice.
-      #
-      # This runs the migration and then checks whether it changed anything.
-      # A non-empty diff means the committed site content is behind the book,
-      # and the site that would be deployed is a stale mirror of it.
-      - name: Check the site mirrors the book
+      # The changelog exists twice: as CHANGELOG.md at the repository root,
+      # and as a page under site/src/content/docs/appendices/. Editing one
+      # without the other leaves a wrong page, and the site is deployed from
+      # a working tree rather than from a commit, so nothing upstream would
+      # notice.
+      - name: Check the changelog copies match
         if: steps.filter.outputs.changed == 'true'
-        run: |
-          set -euo pipefail
-          python3 site/scripts/migrate-book.py
-          if [ -n "$(git status --porcelain site/src/content/docs)" ]; then
-            echo "site/src/content/docs is out of sync with book/src." >&2
-            echo "Run: python3 site/scripts/migrate-book.py" >&2
-            git --no-pager diff -- site/src/content/docs
-            git status --porcelain site/src/content/docs
-            exit 1
-          fi
-          echo "site content matches the book"
+        run: python3 site/scripts/check-changelog.py
 
       # Type-checks the .astro components. `astro build` does not do this, so
       # without the separate step a bad prop type reaches the published site
@@ -188,3 +173,11 @@ jobs:
               exit 1
             fi
           done
+
+          # llm.txt is the flat, LLM-readable index of the site. It is
+          # hand-authored, so nothing else would notice if it stopped being
+          # copied into the build.
+          if [ ! -f "dist/llm.txt" ]; then
+            echo "built output has no llm.txt" >&2
+            exit 1
+          fi

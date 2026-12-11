@@ -43,8 +43,10 @@ in the right place — that's the whole workflow.
    `application/mod.rs`, `lib.rs`, and `prelude` if it's a common-public
    surface (a widget is; a private helper isn't).
 
-7. **Wire the book.** Add a chapter under
-   `book/src/widgets/` and link it from `book/src/SUMMARY.md`.
+7. **Wire the docs.** Add a page under
+   `site/src/content/docs/widgets/`, with `sidebar.group: Widgets` in its
+   frontmatter. The sidebar autogenerates from the directory, so there is no
+   index to update.
 
 8. **Verify.** Run `cargo l --workspace --all-targets` and
    `cargo test --workspace`. Both must be green before opening a PR.
@@ -106,13 +108,14 @@ yet in the public API).
 ## Running the docs locally
 
 ```bash
-mdbook serve book       # http://localhost:3000
-mdbook build book       # outputs to book/book/
+cd site
+pnpm install
+pnpm dev                # http://localhost:4321/cornichon/
 ```
 
-If you don't have mdbook yet, `cargo install mdbook --locked`. Or run
-the wrapper: `cargo book serve` (uses the workspace-level `tools/mdbook`
-binary so you don't need to remember the exact `mdbook` invocation).
+The site is the only published documentation surface. Pages live in
+`site/src/content/docs/**`; see [`site/README.md`](site/README.md) for the
+frontmatter each page needs and the convention for internal links.
 
 ## Code review checklist
 
@@ -124,7 +127,7 @@ Reviewers look for:
 - [ ] Theme customizable via `.theme(theme)` setter.
 - [ ] `cargo l --workspace --all-targets` green.
 - [ ] `cargo test --workspace` green.
-- [ ] Book chapter added or updated.
+- [ ] Docs page added or updated.
 
 ## Release process
 
