@@ -80,6 +80,15 @@ pub struct Palette {
 /// Half-width katakana and digits: one cell each, unmistakably "rain".
 pub const KATAKANA: &str = "ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝ0123456789";
 
+/// The film's rain: Latin glyphs, with a little half-width katakana.
+///
+/// The katakana are the classic rain, but a terminal whose font has none
+/// of them falls back to another face, and the splash then looks
+/// different on every machine. The mix keeps them to a minority, so the
+/// fallback is seldom reached and the rain still reads as rain. Every
+/// glyph here is one cell wide, and the Latin ones are in every font.
+pub const FILM: &str = "0123456789:.=*+-<>|\"¦Zｳｼｽﾅﾐﾜ";
+
 /// Venom green on jungle black.
 pub const VENOM: Palette = Palette {
     name: "venom",
@@ -118,7 +127,7 @@ pub const VENOM: Palette = Palette {
         hex(0xf7_8c_6c),
     ],
     own: hex(0xa6_ff_4d),
-    rain: KATAKANA,
+    rain: FILM,
 };
 
 /// Neon over a midnight grid.
@@ -283,7 +292,7 @@ pub const DAYLIGHT: Palette = Palette {
         hex(0x9d_17_4d),
     ],
     own: hex(0x0a_7d_4f),
-    rain: KATAKANA,
+    rain: FILM,
 };
 
 /// No colour, all contrast — and what `NO_COLOR` should select.
@@ -458,6 +467,15 @@ mod tests {
                 assert_eq!(ch.width(), Some(1), "{} rain glyph {ch:?}", palette.name);
             }
         }
+    }
+
+    #[test]
+    fn the_film_mix_keeps_the_katakana_to_a_minority() {
+        let katakana = FILM
+            .chars()
+            .filter(|ch| ('ｦ'..='ﾝ').contains(ch))
+            .count();
+        assert!(katakana * 3 < FILM.chars().count(), "the katakana are not a minority");
     }
 
     #[test]
