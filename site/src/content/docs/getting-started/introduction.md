@@ -8,18 +8,20 @@ sidebar:
 
 ## What is cornichon?
 
-cornichon (named for the small pickled cucumber) is a Rust library of **composable
-terminal-UI menu patterns** and an **exhaustive catalog of CLI spinner styles**,
-visually themed after the menu UIs of Claude Code, OpenAI Codex, and Grok.
+cornichon (named for the small pickled cucumber) is a Rust library of a
+**terminal-UI toolkit**, **composable terminal-UI menu patterns**, and an
+**exhaustive catalog of CLI spinner styles**, visually themed after the menu
+UIs of Claude Code, OpenAI Codex, and Grok.
 
-It packages two surfaces:
+It packages three surfaces:
 
 | Surface      | Widgets / Styles                                                                 |
 | ------------ | -------------------------------------------------------------------------------- |
+| **Toolkit**  | `Palette` ×6, `Pane`, `Splash`, `ToastView`, `KeySheet`, `Bubble`, `TextEditor`, rich text, gradients, transitions |
 | **Menus**    | `SlashMenu`, `SelectMenu`, `PermissionPrompt`, `ProjectPicker`, `ShortcutsModal` |
 | **Spinners** | 61 animation styles across dots, line, geometry, toggle, bounce, pulse, emoji, … |
 
-Both surfaces integrate with [`ratatui`] via the standard `frame.render_widget(&menu_or_spinner, area)`
+All three surfaces integrate with [`ratatui`] via the standard `frame.render_widget(&menu_or_spinner, area)`
 call. Consumers don't need to learn a new widget trait — cornichon implements
 `Widget` for `&Menu` and `&Spinner` so the existing ratatui render loop works
 unchanged.

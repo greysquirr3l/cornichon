@@ -2,16 +2,31 @@
   "name": "site",
   "type": "module",
   "version": "0.0.1",
+  "private": true,
+  "packageManager": "pnpm@11.25.0",
+  "description": "Documentation site for cornichon, deployed to greysquirr3l.github.io",
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "deploy": "bash scripts/deploy-docs.sh",
+    "deploy:dry": "bash scripts/deploy-docs.sh --no-push",
+    "deploy:book": "bash scripts/deploy-docs.sh --source-dir ../book/book --build-cmd \"mdbook build ../book\" --subdir cornichon-book --live-url https://greysquirr3l.github.io/cornichon-book/",
+    "deploy:book:dry": "bash scripts/deploy-docs.sh --no-push --source-dir ../book/book --build-cmd \"mdbook build ../book\" --subdir cornichon-book --live-url https://greysquirr3l.github.io/cornichon-book/"
+  },
+  "deploy-docs": {
+    "pagesRepo": "../../../greysquirr3l.github.io",
+    "subdir": "cornichon",
+    "liveUrl": "https://greysquirr3l.github.io/cornichon/",
+    "sourceRepo": "greysquirr3l/cornichon"
   },
   "dependencies": {
+    "@astrojs/check": "^0.9.4",
     "@astrojs/starlight": "^0.43.1",
     "astro": "^7.3.6",
-    "sharp": "^0.35.3"
+    "sharp": "^0.35.3",
+    "typescript": "^5.7.0"
   }
 }

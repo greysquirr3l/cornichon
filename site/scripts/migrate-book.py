@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""One-shot migration: mdBook `book/src/**` -> Starlight `src/content/docs/**`.
+"""Sync the mdBook `book/src/**` into Starlight `src/content/docs/**`.
 
-Run once from the repo root:
+Run from the repo root:
 
     python3 site/scripts/migrate-book.py
 
-The mdBook source is the input; this script rewrites it into Starlight's
+The mdBook tree is the source; this script rewrites it into Starlight's
 content-collection layout:
 
   * adds YAML frontmatter (`title`, `description`, sidebar `group`/`order`)
@@ -13,8 +13,15 @@ content-collection layout:
   * converts mdBook code-fence attributes to plain Shiki languages
   * rewrites internal `](./x.md)` links to Starlight's extensionless URLs
 
-The script is a migration artifact, not a permanent build step: the mdBook
-tree is deleted in the same commit that adds the Starlight tree.
+Both trees live in this repository: the book is what mdbook builds and what
+Pages serves, and the site is the Starlight mirror of it. The book is the
+source, so a change to `book/src` is not live on the site until this has
+run and the site has been redeployed.
+
+The `PAGES` map below is the source of truth for what the site carries. A
+page that is added to the map is migrated; a `.md` file under `DOCS` that
+has no entry in the map is stale and is pruned, so renaming or deleting a
+book page does not leave an orphan behind in the content collection.
 """
 
 from __future__ import annotations
@@ -118,6 +125,48 @@ PAGES: list[tuple[str, str, str, int, str]] = [
         "Reference",
         1,
         "The built-in CLAUDE, CODEX, and GROK themes, and custom themes.",
+    ),
+    (
+        "toolkit/overview.md",
+        "toolkit/overview.md",
+        "Toolkit",
+        1,
+        "What the toolkit adds around the menus, and where each area lives.",
+    ),
+    (
+        "toolkit/palettes.md",
+        "toolkit/palettes.md",
+        "Toolkit",
+        2,
+        "Palettes, per-person colours, tints, and fitting colour to the terminal.",
+    ),
+    (
+        "toolkit/motion.md",
+        "toolkit/motion.md",
+        "Toolkit",
+        3,
+        "Motion, density, and easing curves — every animation is a pure function of time.",
+    ),
+    (
+        "toolkit/widgets.md",
+        "toolkit/widgets.md",
+        "Toolkit",
+        4,
+        "Pane, Splash, Toast, KeySheet, Bubble, and the paint helpers.",
+    ),
+    (
+        "toolkit/text.md",
+        "toolkit/text.md",
+        "Toolkit",
+        5,
+        "Rich text that wraps without losing its marks, and the TextEditor.",
+    ),
+    (
+        "toolkit/transitions.md",
+        "toolkit/transitions.md",
+        "Toolkit",
+        6,
+        "Transition presets on tachyonfx, behind the fx feature.",
     ),
     (
         "architecture.md",
@@ -279,6 +328,20 @@ def main() -> int:
             encoding="utf-8",
         )
         print(f"  {src} -> {dest}")
+
+    # Prune pages that no longer have a source in the book.
+    #
+    # The map is the source of truth for what the site carries. A book page
+    # that is renamed or deleted leaves its migrated copy behind otherwise,
+    # and Starlight keeps publishing it from the content collection. Only
+    # `.md` is pruned: `index.mdx` is the hand-written landing page, is not
+    # produced by this script, and is left alone.
+    keep = {Path(dest) for dest in DOCS_REL.values()}
+    for path in sorted(DOCS.rglob("*.md")):
+        rel = path.relative_to(DOCS)
+        if rel not in keep:
+            print(f"  - removing stale {rel}")
+            path.unlink()
 
     print(f"\nwrote {len(PAGES)} pages to {DOCS}")
     return 0

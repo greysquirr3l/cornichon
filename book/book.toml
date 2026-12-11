@@ -1,7 +1,7 @@
 [book]
 title = "cornichon"
 authors = ["greysquirr3l — Team Chaos 🦝✨"]
-description = "Composable Rust TUI menu patterns & spinner styles themed after Claude Code, Codex, and Grok CLI captures."
+description = "A terminal UI toolkit for ratatui — palettes, motion, splash screens, toasts, chat bubbles, rich text, an editor — plus the menu patterns of Claude Code, Codex and Grok."
 src = "src"
 
 [build]
