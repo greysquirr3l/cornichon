@@ -58,9 +58,15 @@ fn conversations() -> Vec<Conversation> {
         Conversation {
             name: "Ada Lovelace",
             lines: vec![
-                say(false, "<p>The engine can do more than <b>arithmetic</b>.</p>"),
+                say(
+                    false,
+                    "<p>The engine can do more than <b>arithmetic</b>.</p>",
+                ),
                 say(true, "<p>Such as?</p>"),
-                say(false, "<p>Music, if you give it the rules. See <a href=\"https://example.com\">my notes</a>.</p>"),
+                say(
+                    false,
+                    "<p>Music, if you give it the rules. See <a href=\"https://example.com\">my notes</a>.</p>",
+                ),
             ],
         },
         Conversation {
@@ -74,7 +80,10 @@ fn conversations() -> Vec<Conversation> {
             name: "Release Train",
             lines: vec![
                 say(false, "<pre>cargo test --workspace\ntest result: ok</pre>"),
-                say(false, "<ul><li>changelog</li><li>tag</li><li>publish</li></ul>"),
+                say(
+                    false,
+                    "<ul><li>changelog</li><li>tag</li><li>publish</li></ul>",
+                ),
             ],
         },
     ]
@@ -145,7 +154,8 @@ impl App {
                         chat.lines.push((true, format!("<p>{text}</p>")));
                     }
                     self.cues.push(Transition::Flash);
-                    self.toasts.push(ToastKind::Success, "Sent", text, Instant::now());
+                    self.toasts
+                        .push(ToastKind::Success, "Sent", text, Instant::now());
                 }
                 EditorAction::Cancel => self.focus = Focus::Chat,
                 EditorAction::Changed | EditorAction::None => {}
@@ -175,11 +185,21 @@ impl App {
             KeyCode::Char('T') => {
                 self.palette = self.palette.next_in(&PALETTES);
                 self.cues.push(Transition::Repaint);
-                self.toasts.push(ToastKind::Info, format!("Palette · {}", self.palette.name), self.palette.tagline, now);
+                self.toasts.push(
+                    ToastKind::Info,
+                    format!("Palette · {}", self.palette.name),
+                    self.palette.tagline,
+                    now,
+                );
             }
             KeyCode::Char('E') => {
                 self.motion = self.motion.next();
-                self.toasts.push(ToastKind::Info, format!("Motion · {}", self.motion.name()), "", now);
+                self.toasts.push(
+                    ToastKind::Info,
+                    format!("Motion · {}", self.motion.name()),
+                    "",
+                    now,
+                );
             }
             KeyCode::Char('z') => self.density = self.density.toggle(),
             KeyCode::Char('?') => {
@@ -240,7 +260,10 @@ fn draw(frame: &mut Frame, app: &mut App) {
     let palette = app.palette;
     let t = app.clock.elapsed().as_secs_f32();
 
-    frame.render_widget(Block::default().style(Style::default().bg(palette.bg)), area);
+    frame.render_widget(
+        Block::default().style(Style::default().bg(palette.bg)),
+        area,
+    );
 
     if let Some(opened) = app.splash {
         frame.render_widget(
@@ -256,7 +279,8 @@ fn draw(frame: &mut Frame, app: &mut App) {
     }
 
     if app.effects.is_running() {
-        app.effects.process_effects(elapsed.into(), frame.buffer_mut(), area);
+        app.effects
+            .process_effects(elapsed.into(), frame.buffer_mut(), area);
     }
     paint::quantize(frame.buffer_mut(), area, app.depth);
 }
@@ -346,7 +370,11 @@ fn draw_list(frame: &mut Frame, app: &App, area: Rect, phase: f32) {
         .iter()
         .enumerate()
         .map(|(i, c)| {
-            let bg = if i == app.selected { palette.raised } else { palette.panel };
+            let bg = if i == app.selected {
+                palette.raised
+            } else {
+                palette.panel
+            };
             let mut spans = vec![Span::styled(" ", Style::default().bg(bg))];
             spans.extend(avatar(c.name, palette.person(c.name), bg));
             spans.push(Span::styled(

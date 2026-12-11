@@ -143,7 +143,13 @@ fn put_str(buf: &mut Buffer, x: u16, y: u16, text: &str, style: Style) {
 /// `text` centred in `area` on row `y`.
 fn centered(buf: &mut Buffer, area: Rect, y: u16, text: &str, style: Style) {
     let width = u16::try_from(text.width()).unwrap_or(u16::MAX);
-    put_str(buf, area.x + area.width.saturating_sub(width) / 2, y, text, style);
+    put_str(
+        buf,
+        area.x + area.width.saturating_sub(width) / 2,
+        y,
+        text,
+        style,
+    );
 }
 
 /// A position as a fraction, for gradients.
@@ -186,7 +192,10 @@ impl Splash<'_> {
                 let y = area.top() + row as u16;
                 let glyph = rain_glyph(
                     palette,
-                    hash(u32::from(col) * 131 + u32::from(k), tick / (1 + u32::from(k) % 3)),
+                    hash(
+                        u32::from(col) * 131 + u32::from(k),
+                        tick / (1 + u32::from(k) % 3),
+                    ),
                 );
                 let color = if k == 0 {
                     mix(tint, Color::Rgb(255, 255, 255), 0.6)
@@ -211,7 +220,11 @@ impl Splash<'_> {
         let bg = Style::default().bg(palette.bg);
         let width = u16::try_from(self.wordmark.width()).unwrap_or(u16::MAX);
         let left = area.left() + area.width.saturating_sub(width) / 2;
-        let reveal = if self.motion.transitions() { REVEAL } else { 0.0 };
+        let reveal = if self.motion.transitions() {
+            REVEAL
+        } else {
+            0.0
+        };
         #[expect(
             clippy::cast_possible_truncation,
             clippy::cast_sign_loss,
@@ -226,16 +239,30 @@ impl Splash<'_> {
                 let x = left + col;
                 let y = top + row_index;
                 let fx = fraction(col, width);
-                let jitter = f32::from(u16::try_from(hash(u32::from(col), 7) % 100).unwrap_or(0)) / 100.0;
+                let jitter =
+                    f32::from(u16::try_from(hash(u32::from(col), 7) % 100).unwrap_or(0)) / 100.0;
                 let delay = fx.mul_add(0.7, jitter * 0.3) * reveal;
                 if t < delay {
-                    let glyph = rain_glyph(palette, hash(u32::from(col) * 7 + u32::from(row_index), tick));
-                    put(buf, x, y, &glyph.to_string(), bg.fg(mix(palette.bg, palette.accent, 0.55)));
+                    let glyph = rain_glyph(
+                        palette,
+                        hash(u32::from(col) * 7 + u32::from(row_index), tick),
+                    );
+                    put(
+                        buf,
+                        x,
+                        y,
+                        &glyph.to_string(),
+                        bg.fg(mix(palette.bg, palette.accent, 0.55)),
+                    );
                     continue;
                 }
                 let mut color = palette.gradient_at(fx);
                 if self.motion.ambient() {
-                    color = mix(color, palette.highlight(), glow(fx, sweep(t, 0.45), 0.07) * 0.8);
+                    color = mix(
+                        color,
+                        palette.highlight(),
+                        glow(fx, sweep(t, 0.45), 0.07) * 0.8,
+                    );
                 }
                 if !Wordmark::is_face(ch) {
                     color = mix(color, palette.bg, 0.55);
@@ -244,7 +271,13 @@ impl Splash<'_> {
                 if self.motion.transitions() && landed < 0.25 {
                     color = mix(color, Color::Rgb(255, 255, 255), 1.0 - landed / 0.25);
                 }
-                put(buf, x, y, &ch.to_string(), bg.fg(color).add_modifier(Modifier::BOLD));
+                put(
+                    buf,
+                    x,
+                    y,
+                    &ch.to_string(),
+                    bg.fg(color).add_modifier(Modifier::BOLD),
+                );
             }
         }
     }
@@ -277,7 +310,8 @@ impl Splash<'_> {
             } else {
                 y0 + 1
             };
-            let along = f32::from(u16::try_from(i).unwrap_or(0)) / f32::from(u16::try_from(LENGTH).unwrap_or(1));
+            let along = f32::from(u16::try_from(i).unwrap_or(0))
+                / f32::from(u16::try_from(LENGTH).unwrap_or(1));
             let body = palette.gradient_at(1.0 - along);
             let (glyph, color) = match i {
                 0 => ("◆", palette.accent2),
@@ -332,7 +366,13 @@ impl Widget for &Splash<'_> {
             self.wordmark(buf, area, top);
         } else {
             let small = format!("▓▒░ {} ░▒▓", self.title.to_uppercase());
-            let spans = gradient_text(&small, palette, 0.0, self.motion.ambient().then_some(t), Modifier::BOLD);
+            let spans = gradient_text(
+                &small,
+                palette,
+                0.0,
+                self.motion.ambient().then_some(t),
+                Modifier::BOLD,
+            );
             let width = u16::try_from(small.width()).unwrap_or(0);
             let left = area.left() + area.width.saturating_sub(width) / 2;
             for (x, span) in (left..).zip(spans) {
@@ -356,7 +396,13 @@ impl Widget for &Splash<'_> {
         let shown: String = self.tagline.chars().take(typed).collect();
         let tag_width = u16::try_from(self.tagline.width()).unwrap_or(0);
         let tag_left = area.left() + area.width.saturating_sub(tag_width) / 2;
-        put_str(buf, tag_left, tagline_y, &shown, bg.fg(palette.muted).add_modifier(Modifier::ITALIC));
+        put_str(
+            buf,
+            tag_left,
+            tagline_y,
+            &shown,
+            bg.fg(palette.muted).add_modifier(Modifier::ITALIC),
+        );
         if typed < self.tagline.chars().count() && (t * 2.0).fract() < 0.5 {
             let x = tag_left + u16::try_from(shown.width()).unwrap_or(0);
             put(buf, x, tagline_y, "▌", bg.fg(palette.accent));
@@ -368,8 +414,18 @@ impl Widget for &Splash<'_> {
 
         let status_y = area.bottom().saturating_sub(2);
         if !self.status.is_empty() && status_y > tagline_y {
-            let spin = if self.motion.ambient() { spinner(t) } else { "◆" };
-            centered(buf, area, status_y, &format!("{spin}  {}", self.status), bg.fg(palette.muted));
+            let spin = if self.motion.ambient() {
+                spinner(t)
+            } else {
+                "◆"
+            };
+            centered(
+                buf,
+                area,
+                status_y,
+                &format!("{spin}  {}", self.status),
+                bg.fg(palette.muted),
+            );
         }
         if !self.footer.is_empty() && status_y + 1 > tagline_y {
             centered(buf, area, status_y + 1, self.footer, bg.fg(palette.faint));

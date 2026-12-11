@@ -10,7 +10,7 @@ Add cornichon to your `Cargo.toml`:
 
 ```toml
 [dependencies]
-cornichon = "0.1"
+cornichon = "0.2"
 ratatui = "0.30"
 crossterm = "0.29"
 ```

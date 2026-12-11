@@ -76,7 +76,11 @@ impl Transition {
                 palette.accent,
                 (700, Interpolation::CubicOut),
             ),
-            Self::Flash => fx::fade_from(palette.accent, palette.accent, (380, Interpolation::QuadOut)),
+            Self::Flash => fx::fade_from(
+                palette.accent,
+                palette.accent,
+                (380, Interpolation::QuadOut),
+            ),
         };
         effect.with_area(area)
     }

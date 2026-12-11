@@ -720,7 +720,7 @@ impl SpinnerStyle {
 
 /// Errors that can occur when parsing a [`SpinnerStyle`] from a string.
 ///
-/// Used by [`SpinnerStyle::from_name`]'s [`TryFrom`](core::convert::TryFrom)
+/// Used by [`SpinnerStyle`]'s [`TryFrom`]
 /// implementations.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum UnknownSpinnerError {

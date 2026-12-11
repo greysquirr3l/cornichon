@@ -60,7 +60,13 @@ impl<'a> Pane<'a> {
         let title = format!(" {} ", self.title.trim());
         let line = if self.focused {
             let mut spans = vec![Span::styled(" ◆", Style::default().fg(palette.accent2))];
-            spans.extend(gradient_text(&title, palette, self.phase, None, Modifier::BOLD));
+            spans.extend(gradient_text(
+                &title,
+                palette,
+                self.phase,
+                None,
+                Modifier::BOLD,
+            ));
             Line::from(spans)
         } else {
             Line::from(Span::styled(title, Style::default().fg(palette.muted)))

@@ -2,7 +2,7 @@
 //!
 //! This module is **feature-gated** behind the `async` Cargo feature:
 //! ```toml
-//! cornichon = { version = "0.1", features = ["async"] }
+//! cornichon = { version = "0.2", features = ["async"] }
 //! ```
 //!
 //! Without the `async` feature, use the synchronous `update` method

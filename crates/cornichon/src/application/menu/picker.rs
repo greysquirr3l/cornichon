@@ -7,7 +7,7 @@
 //! [`MenuAction::Activated`] (signaling the caller to collect free-text
 //! input instead).
 //!
-//! Items are [`AnnotatedItem`](crate::domain::item::AnnotatedItem)s so they
+//! Items are [`AnnotatedItem`]s so they
 //! can carry a path + meta annotation column. Hotkeys default to `1`, `2`,
 //! `3`, ... for the projects and `z` for the custom option (matching the
 //! brainless capture).

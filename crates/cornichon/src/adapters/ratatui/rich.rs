@@ -144,7 +144,10 @@ mod tests {
     fn rows_never_exceed_their_width() {
         let long = "<p>word </p>".repeat(30);
         for width in [1, 3, 10, 40] {
-            for row in rows(&format!("{long}<pre>a long code line here</pre><ul><li>x y z</li></ul>"), width) {
+            for row in rows(
+                &format!("{long}<pre>a long code line here</pre><ul><li>x y z</li></ul>"),
+                width,
+            ) {
                 assert!(row.width <= width, "{} > {width}", row.width);
             }
         }
@@ -173,6 +176,10 @@ mod tests {
             ..Marks::default()
         };
         let style = mark_style(marks, &VENOM, VENOM.text, VENOM.panel);
-        assert!(style.add_modifier.contains(Modifier::BOLD | Modifier::CROSSED_OUT));
+        assert!(
+            style
+                .add_modifier
+                .contains(Modifier::BOLD | Modifier::CROSSED_OUT)
+        );
     }
 }

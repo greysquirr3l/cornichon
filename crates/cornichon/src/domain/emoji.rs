@@ -85,8 +85,10 @@ mod tests {
 
     #[test]
     fn the_table_is_sorted_and_unique() {
-        assert!(SHORTCODES.windows(2).all(|w| {
-            matches!((w.first(), w.get(1)), (Some(a), Some(b)) if a.0 < b.0)
-        }));
+        assert!(
+            SHORTCODES
+                .windows(2)
+                .all(|w| { matches!((w.first(), w.get(1)), (Some(a), Some(b)) if a.0 < b.0) })
+        );
     }
 }

@@ -121,8 +121,14 @@ mod tests {
         assert_eq!(view.cursor(area), Some(Position::new(7, 6)));
         let mut buf = Buffer::empty(Rect::new(0, 0, 20, 10));
         view.render(area, &mut buf);
-        assert_eq!(buf.cell((2, 6)).map(|c| c.symbol().to_string()), Some("t".into()));
-        assert_eq!(buf.cell((2, 5)).map(|c| c.symbol().to_string()), Some("t".into()));
+        assert_eq!(
+            buf.cell((2, 6)).map(|c| c.symbol().to_string()),
+            Some("t".into())
+        );
+        assert_eq!(
+            buf.cell((2, 5)).map(|c| c.symbol().to_string()),
+            Some("t".into())
+        );
     }
 
     #[test]
@@ -136,6 +142,9 @@ mod tests {
     #[test]
     fn an_empty_area_has_no_cursor() {
         let editor = TextEditor::default();
-        assert_eq!(EditorView::new(&editor, &VENOM).cursor(Rect::default()), None);
+        assert_eq!(
+            EditorView::new(&editor, &VENOM).cursor(Rect::default()),
+            None
+        );
     }
 }

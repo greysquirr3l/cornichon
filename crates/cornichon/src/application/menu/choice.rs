@@ -1,6 +1,7 @@
 //! [`PermissionPrompt`] — Claude Code's "Do you want to proceed?" chooser.
 //!
-//! A [`SelectMenu`] variant with a fixed header (title, command, question)
+//! A [`SelectMenu`](crate::application::SelectMenu) variant with a fixed header
+//! (title, command, question)
 //! and pre-attached numeric hotkeys (`1.`, `2.`, `3.`). The defaults match
 //! the brainless capture exactly:
 //!

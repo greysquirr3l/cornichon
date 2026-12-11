@@ -16,7 +16,7 @@
 /// - [`Selection::up`] and [`Selection::down`] **wrap** with modular arithmetic,
 ///   so `Down` past the last row lands on the first (matches Claude Code,
 ///   Codex, and Grok behavior).
-/// - [`Selection::clamp`] **clamps** to the new maximum — used after the list
+/// - [`Selection::clamp_to`] **clamps** to the new maximum — used after the list
 ///   shrinks beneath the current cursor.
 ///
 /// # Examples

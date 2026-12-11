@@ -12,18 +12,18 @@
 //!
 //! # Modules
 //!
-//! - [`item`]: [`MenuItem`](item::MenuItem) and [`AnnotatedItem`](item::AnnotatedItem) — parsed
+//! - [`item`]: [`MenuItem`] and [`AnnotatedItem`] — parsed
 //!   value objects built from raw `&str` input via [`TryFrom`].
-//! - [`action`]: [`MenuAction`](action::MenuAction) — what a menu did in response to an event.
-//! - [`theme`]: [`Theme`](theme::Theme) and the bundled `Claude`, `Codex`, `Grok` color sets.
-//! - [`selection`]: [`Selection`](selection::Selection) — Copy cursor primitive shared by every menu.
-//! - [`error`]: [`Error`](error::Error) — the single library-wide error type.
+//! - [`action`]: [`MenuAction`] — what a menu did in response to an event.
+//! - [`theme`]: [`Theme`] and the bundled `Claude`, `Codex`, `Grok` color sets.
+//! - [`selection`]: [`Selection`] — Copy cursor primitive shared by every menu.
+//! - [`error`]: [`Error`] — the single library-wide error type.
 //!
 //! The look-and-feel toolkit adds:
 //!
-//! - [`palette`]: [`Palette`](palette::Palette) — a whole interface's colours, six bundled.
+//! - [`palette`]: [`Palette`] — a whole interface's colours, six bundled.
 //! - [`color`]: blending, gradients, brightness, and fitting colours to the terminal.
-//! - [`motion`]: [`Motion`](motion::Motion), [`Density`](motion::Density) and easing curves.
+//! - [`motion`]: [`Motion`], [`Density`] and easing curves.
 //! - [`rich`]: HTML or plain text as styled lines that wrap without losing their styling.
 //! - [`wordmark`]: a block-letter font for splash-screen logos.
 //! - [`text`]: truncation and initials, measured in terminal cells.
@@ -45,12 +45,12 @@ pub mod theme;
 pub mod wordmark;
 
 pub use action::MenuAction;
+pub use color::{ColorDepth, TermEnv};
 pub use error::{Error, Result};
 pub use item::{AnnotatedItem, MenuItem};
-pub use selection::Selection;
-pub use spinner::{Cadence, SpinnerStyle, Tick, UnknownSpinnerError};
-pub use color::{ColorDepth, TermEnv};
 pub use motion::{Density, Motion};
 pub use palette::{AURORA, DAYLIGHT, EMBER, MONO, PALETTES, Palette, SYNTHWAVE, VENOM};
+pub use selection::Selection;
+pub use spinner::{Cadence, SpinnerStyle, Tick, UnknownSpinnerError};
 pub use theme::{CLAUDE, CODEX, GROK, Theme};
 pub use wordmark::Wordmark;

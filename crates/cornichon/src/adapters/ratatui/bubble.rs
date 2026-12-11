@@ -54,7 +54,10 @@ impl BubbleRow {
 
     /// A row of plain text.
     pub fn text(text: impl Into<String>, fg: Color, bg: Color) -> Self {
-        Self::new(vec![Span::styled(text.into(), Style::default().fg(fg).bg(bg))], bg)
+        Self::new(
+            vec![Span::styled(text.into(), Style::default().fg(fg).bg(bg))],
+            bg,
+        )
     }
 }
 
@@ -115,7 +118,11 @@ impl Bubble {
     /// Wrap content to this before adding it.
     pub fn content_width(pane_width: usize, inset: usize) -> usize {
         let room = pane_width.saturating_sub(inset + 1);
-        (pane_width * 4 / 5).max(16).min(room).saturating_sub(2).max(1)
+        (pane_width * 4 / 5)
+            .max(16)
+            .min(room)
+            .saturating_sub(2)
+            .max(1)
     }
 
     /// Lay the bubble out as lines `pane_width` cells wide at most.
@@ -127,7 +134,11 @@ impl Bubble {
             Side::Right => self.pane_width.saturating_sub(outer + 1 + self.inset),
         };
         let cap = |top: bool, color: Color| {
-            let (l, mid, r) = if top { ("▗", "▄", "▖") } else { ("▝", "▀", "▘") };
+            let (l, mid, r) = if top {
+                ("▗", "▄", "▖")
+            } else {
+                ("▝", "▀", "▘")
+            };
             Line::from(vec![
                 Span::raw(" ".repeat(left)),
                 Span::styled(
@@ -169,7 +180,11 @@ mod tests {
         let fill = Color::Rgb(1, 2, 3);
         Bubble::new(side, pane, fill)
             .inset(if side == Side::Left { 6 } else { 0 })
-            .rows(texts.iter().map(|t| BubbleRow::text(*t, Color::White, fill)))
+            .rows(
+                texts
+                    .iter()
+                    .map(|t| BubbleRow::text(*t, Color::White, fill)),
+            )
             .lines()
             .iter()
             .map(ToString::to_string)
@@ -180,7 +195,10 @@ mod tests {
     fn left_bubbles_sit_after_their_inset() {
         let rows = bubble(Side::Left, &["hello"], 40);
         assert_eq!(rows.get(1).map(String::as_str), Some("       hello "));
-        assert!(rows.first().is_some_and(|r| r.trim_start().starts_with('▗')));
+        assert!(
+            rows.first()
+                .is_some_and(|r| r.trim_start().starts_with('▗'))
+        );
         assert!(rows.last().is_some_and(|r| r.trim_end().ends_with('▘')));
     }
 

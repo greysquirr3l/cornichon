@@ -3,7 +3,8 @@
 //!
 //! Everything here is a pure function of its inputs. Terminal detection is
 //! [`ColorDepth::resolve`], which takes the environment as an argument so it
-//! can be tested; [`TermEnv::current`](crate::ports::TermEnv::current) reads
+//! can be tested; [`TermEnv::current`](crate::domain::color::TermEnv::current)
+//! reads
 //! the real one.
 
 use ratatui::style::Color;
@@ -120,10 +121,7 @@ pub fn gradient(stops: &[Color], t: f32) -> Color {
         reason = "position is non-negative and below the stop count"
     )]
     let index = (position.floor() as usize).min(segments - 1);
-    #[expect(
-        clippy::cast_precision_loss,
-        reason = "index is below the stop count"
-    )]
+    #[expect(clippy::cast_precision_loss, reason = "index is below the stop count")]
     let local = position - index as f32;
     match (stops.get(index), stops.get(index + 1)) {
         (Some(a), Some(b)) => mix(*a, *b, local),
@@ -191,7 +189,11 @@ pub fn to_ansi256(r: u8, g: u8, b: u8) -> u8 {
     let grey = 8 + 10 * step;
     let grey_error = distance((r, g, b), (grey, grey, grey));
 
-    if grey_error < cube_error { 232 + step } else { cube }
+    if grey_error < cube_error {
+        232 + step
+    } else {
+        cube
+    }
 }
 
 /// A colour fit to a [`ColorDepth`].
@@ -336,9 +338,6 @@ mod tests {
             Color::Indexed(196)
         );
         assert_eq!(fit(Color::Red, ColorDepth::Ansi256), Color::Red);
-        assert_eq!(
-            fit(hex(0xff_00_00), ColorDepth::TrueColor),
-            hex(0xff_00_00)
-        );
+        assert_eq!(fit(hex(0xff_00_00), ColorDepth::TrueColor), hex(0xff_00_00));
     }
 }

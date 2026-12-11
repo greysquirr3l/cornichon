@@ -9,38 +9,7 @@ Versioning].
 
 ## [Unreleased]
 
-### Changed
-
-- **Dependencies** — updated the development dependency `criterion` from
-  `0.5` to `0.8` and refreshed `Cargo.lock`. Criterion 0.8 deprecates
-  `criterion::black_box` in favour of `std::hint::black_box`; the
-  benchmark harness now imports the latter.
-- **Lint profile** — the strict clippy profile moved from the `cargo l`
-  alias in `.cargo/config.toml` to the `[workspace.lints]` table in the
-  root `Cargo.toml`. Cargo appends user-supplied arguments *after* an
-  alias body, so the previous `--`-separated alias turned any trailing
-  argument (`-p cornichon`, `--workspace --all-targets`) into a rustc
-  flag. With the profile in the manifest, `cargo l`, `cargo l -p
-  cornichon`, and `cargo l --workspace --all-targets` all work.
-
-### Fixed
-
-- `Duration::from_secs(60)` in the spinner saturation test is now
-  `Duration::from_mins(1)`, satisfying `clippy::duration_suboptimal_units`
-  on Rust 1.96.0 (the toolchain CI pins).
-- The `cargo l` alias no longer fails with `error: Unrecognized option`
-  when given package-selection arguments.
-- The `book` workflow's `environment` key moved from the workflow level to
-  the `deploy` job. GitHub's workflow parser rejects a workflow-level
-  `environment` (`Unexpected value 'environment'`), so the job was never
-  created and every book run failed with zero jobs. The pinned mdbook is
-  also updated from 0.4.40 to 0.5.4, and the install step now verifies
-  the download's sha256 as its comment always claimed.
-
-### Removed
-
-- The redundant `package.homepage` metadata field, which Cargo reports as
-  duplicating `package.repository`.
+No changes yet.
 
 ## [0.2.0] — 2026-12-11
 
@@ -80,6 +49,56 @@ cornichon grows from a menu library into a terminal-UI toolkit.
   wrapping) and `tachyonfx` 0.25 (optional, only with `fx`, default
   features off).
 - The install docs list the feature flags instead of saying there are none.
+- **Dependencies** — updated the development dependency `criterion` from
+  `0.5` to `0.8` and refreshed `Cargo.lock`. Criterion 0.8 deprecates
+  `criterion::black_box` in favour of `std::hint::black_box`; the
+  benchmark harness now imports the latter.
+- **Lint profile** — the strict clippy profile moved from the `cargo l`
+  alias in `.cargo/config.toml` to the `[workspace.lints]` table in the
+  root `Cargo.toml`. Cargo appends user-supplied arguments *after* an
+  alias body, so the previous `--`-separated alias turned any trailing
+  argument (`-p cornichon`, `--workspace --all-targets`) into a rustc
+  flag. With the profile in the manifest, `cargo l`, `cargo l -p
+  cornichon`, and `cargo l --workspace --all-targets` all work.
+- **Dependencies** — `serde_json` 1.0.151 → 1.0.157 (RUSTSEC-2026-0649,
+  RUSTSEC-2026-0650, RUSTSEC-2026-0659), `serde`/`serde_core`/
+  `serde_derive` 1.0.229 → 1.0.230 and `pin-project-lite` 0.2.17 →
+  0.2.19, clearing the yanked versions and the advisories that
+  `cargo deny --all-features check` flagged. All of these sit on
+  dev-dependency paths through `criterion`; the published crate does
+  not depend on them.
+- **Formatting** — `cargo fmt --all` applied across the toolkit code,
+  which had never been through a `cargo fmt --check` gate.
+
+### Fixed
+
+- `Duration::from_secs(60)` in the spinner saturation test is now
+  `Duration::from_mins(1)`, satisfying `clippy::duration_suboptimal_units`
+  on Rust 1.96.0 (the toolchain CI pins).
+- The `cargo l` alias no longer fails with `error: Unrecognized option`
+  when given package-selection arguments.
+- The `book` workflow's `environment` key moved from the workflow level to
+  the `deploy` job. GitHub's workflow parser rejects a workflow-level
+  `environment` (`Unexpected value 'environment'`), so the job was never
+  created and every book run failed with zero jobs. The pinned mdbook is
+  also updated from 0.4.40 to 0.5.4, and the install step now verifies
+  the download's sha256 as its comment always claimed.
+- **Rustdoc** — 31 intra-doc links fixed, so `cargo doc --no-deps
+  --document-private-items` is clean again. Most pointed at names that
+  had since changed: `PickerMenu` is now `ProjectPicker`,
+  `Selection::clamp` is `clamp_to`, `TextInput::insert_char` is
+  `insert`, `TermEnv::current` lives in `domain::color` rather than
+  `ports`, and the dispatch entry points are the `dispatch` function
+  and the `MenuDispatch` trait, not a `Menu` type. The rest were
+  redundant explicit link targets.
+- **`thiserror::Error` import** — the derive is now fully qualified, so
+  it no longer shadows the library's own `Error` enum in the module
+  namespace.
+
+### Removed
+
+- The redundant `package.homepage` metadata field, which Cargo reports as
+  duplicating `package.repository`.
 
 ### Security
 

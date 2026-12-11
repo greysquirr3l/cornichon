@@ -29,8 +29,8 @@ use ratatui::text::{Line, Span};
 use ratatui::widgets::{Clear, Paragraph, Widget};
 use unicode_width::UnicodeWidthStr;
 
-use crate::adapters::ratatui::pane::Pane;
 use crate::adapters::ratatui::paint::gradient_text;
+use crate::adapters::ratatui::pane::Pane;
 use crate::application::ShortcutsGroup;
 use crate::domain::palette::Palette;
 

@@ -1,5 +1,5 @@
 //! [`Spinner`] — the application-layer state machine that drives a
-//! [`SpinnerStyle`](crate::domain::SpinnerStyle) animation.
+//! [`SpinnerStyle`] animation.
 //!
 //! Unlike the menu widgets (which are keyboard-driven), [`Spinner`] is
 //! clock-driven: callers advance the animation by feeding in the elapsed

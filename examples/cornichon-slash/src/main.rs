@@ -1,4 +1,4 @@
-//! cornichon-slash — demo of [`SlashMenu`](cornichon::SlashMenu).
+//! cornichon-slash — demo of [`SlashMenu`].
 //!
 //! Run with: `cargo run -p cornichon-slash`
 //!

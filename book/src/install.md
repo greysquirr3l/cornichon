@@ -21,7 +21,7 @@ Feature flags are opt-in; nothing is on by default.
 | Feature | Enables                                                   |
 | ------- | --------------------------------------------------------- |
 | `fx`    | `Transition` presets built on [tachyonfx]                 |
-| `async` | Reserved; enables nothing yet                             |
+| `async` | `cornichon::ports::async_support` — an async-friendly event-loop helper built on `crossterm::event::EventStream` and `tokio::sync::mpsc::Receiver` |
 
 ```toml
 [dependencies]

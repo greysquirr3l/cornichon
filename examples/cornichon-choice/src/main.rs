@@ -1,4 +1,4 @@
-//! cornichon-choice — demo of [`PermissionPrompt`](cornichon::PermissionPrompt).
+//! cornichon-choice — demo of [`PermissionPrompt`].
 //!
 //! Run with: `cargo run -p cornichon-choice`
 //!

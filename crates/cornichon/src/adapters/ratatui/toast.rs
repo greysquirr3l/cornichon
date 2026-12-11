@@ -106,7 +106,10 @@ impl Widget for ToastView<'_> {
                 reason = "slide is in 0..=1, so the product fits the toast's width"
             )]
             let offset = (slide * f32::from(width + 2)) as u16;
-            let x = area.right().saturating_sub(width + 2).saturating_add(offset);
+            let x = area
+                .right()
+                .saturating_sub(width + 2)
+                .saturating_add(offset);
             let shown = area.right().saturating_sub(x).min(width);
             let body = truncate(&toast.body, usize::from(width.saturating_sub(4)));
             let height = if body.is_empty() { 3 } else { 4 };
@@ -125,7 +128,10 @@ impl Widget for ToastView<'_> {
             Clear.render(rect, buf);
             block.render(rect, buf);
             let mut lines = vec![Line::from(vec![
-                Span::styled(format!("{} ", toast.kind.icon()), Style::default().fg(fg(color))),
+                Span::styled(
+                    format!("{} ", toast.kind.icon()),
+                    Style::default().fg(fg(color)),
+                ),
                 Span::styled(
                     truncate(&toast.title, usize::from(width.saturating_sub(6))),
                     Style::default()

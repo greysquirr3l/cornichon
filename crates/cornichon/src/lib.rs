@@ -60,10 +60,10 @@ pub mod domain;
 pub mod ports;
 
 pub use application::{
-    EditorAction, TextEditor, Toast, ToastKind, ToastStack,
-    PermissionPrompt, PermissionPromptBuilder, ProjectPicker, ProjectPickerBuilder, SelectMenu,
-    SelectMenuBuilder, ShortcutsGroup, ShortcutsItem, ShortcutsModal, ShortcutsModalBuilder,
-    SlashMenu, SlashMenuBuilder, Spinner, SpinnerBuilder, filter_indices,
+    EditorAction, PermissionPrompt, PermissionPromptBuilder, ProjectPicker, ProjectPickerBuilder,
+    SelectMenu, SelectMenuBuilder, ShortcutsGroup, ShortcutsItem, ShortcutsModal,
+    ShortcutsModalBuilder, SlashMenu, SlashMenuBuilder, Spinner, SpinnerBuilder, TextEditor, Toast,
+    ToastKind, ToastStack, filter_indices,
     forms::{Changed, FormEvent},
 };
 pub use domain::{
@@ -82,14 +82,6 @@ pub use ports::{MenuEvent, dispatch};
 /// ```
 pub mod prelude {
     pub use crate::{
-        application::{
-            PermissionPrompt, PermissionPromptBuilder, ProjectPicker, ProjectPickerBuilder,
-            SelectMenu, SelectMenuBuilder, ShortcutsGroup, ShortcutsItem, ShortcutsModal,
-            ShortcutsModalBuilder, SlashMenu, SlashMenuBuilder, Spinner, SpinnerBuilder,
-            filter_indices,
-            forms::{Changed, FormEvent},
-            EditorAction, TextEditor, ToastKind, ToastStack,
-        },
         adapters::ratatui::{
             bubble::{Bubble, BubbleRow, Side},
             editor::EditorView,
@@ -97,6 +89,13 @@ pub mod prelude {
             pane::Pane,
             splash::Splash,
             toast::ToastView,
+        },
+        application::{
+            EditorAction, PermissionPrompt, PermissionPromptBuilder, ProjectPicker,
+            ProjectPickerBuilder, SelectMenu, SelectMenuBuilder, ShortcutsGroup, ShortcutsItem,
+            ShortcutsModal, ShortcutsModalBuilder, SlashMenu, SlashMenuBuilder, Spinner,
+            SpinnerBuilder, TextEditor, ToastKind, ToastStack, filter_indices,
+            forms::{Changed, FormEvent},
         },
         domain::{
             AURORA, CLAUDE, CODEX, Cadence, ColorDepth, DAYLIGHT, Density, EMBER, Error, GROK,

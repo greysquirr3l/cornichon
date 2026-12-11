@@ -132,7 +132,10 @@ impl TextEditor {
     }
 
     fn prev_boundary(&self) -> usize {
-        self.before().char_indices().next_back().map_or(0, |(i, _)| i)
+        self.before()
+            .char_indices()
+            .next_back()
+            .map_or(0, |(i, _)| i)
     }
 
     fn next_boundary(&self) -> usize {
@@ -355,8 +358,14 @@ mod tests {
 
     #[test]
     fn layout_wraps_and_places_the_cursor() {
-        assert_eq!(typed("abcdef").layout(4), (vec!["abcd".into(), "ef".into()], (1, 2)));
-        assert_eq!(typed("abcd").layout(4), (vec!["abcd".into(), String::new()], (1, 0)));
+        assert_eq!(
+            typed("abcdef").layout(4),
+            (vec!["abcd".into(), "ef".into()], (1, 2))
+        );
+        assert_eq!(
+            typed("abcd").layout(4),
+            (vec!["abcd".into(), String::new()], (1, 0))
+        );
         let mut editor = typed("ab\nc");
         assert_eq!(editor.layout(10), (vec!["ab".into(), "c".into()], (1, 1)));
         editor.home();

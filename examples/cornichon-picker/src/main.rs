@@ -1,4 +1,4 @@
-//! cornichon-picker — demo of [`ProjectPicker`](cornichon::ProjectPicker).
+//! cornichon-picker — demo of [`ProjectPicker`].
 //!
 //! Run with: `cargo run -p cornichon-picker`
 //!

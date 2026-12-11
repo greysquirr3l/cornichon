@@ -53,7 +53,11 @@ pub fn gradient_text(
             let x = fraction(i, count);
             let mut color = palette.cycle_at(x.mul_add(0.5, phase));
             if let Some(t) = shimmer {
-                color = mix(color, palette.highlight(), glow(x, sweep(t, 0.45), 0.12) * 0.75);
+                color = mix(
+                    color,
+                    palette.highlight(),
+                    glow(x, sweep(t, 0.45), 0.12) * 0.75,
+                );
             }
             Span::styled(
                 ch.to_string(),
@@ -67,7 +71,19 @@ pub fn gradient_text(
 fn is_border_glyph(symbol: &str) -> bool {
     matches!(
         symbol,
-        "─" | "│" | "╭" | "╮" | "╰" | "╯" | "┌" | "┐" | "└" | "┘" | "━" | "┃" | "╴" | "╶"
+        "─" | "│"
+            | "╭"
+            | "╮"
+            | "╰"
+            | "╯"
+            | "┌"
+            | "┐"
+            | "└"
+            | "┘"
+            | "━"
+            | "┃"
+            | "╴"
+            | "╶"
     )
 }
 
@@ -180,9 +196,24 @@ pub fn mode_pill(label: &str, color: Color, background: Color) -> Vec<Span<'stat
                 .bg(color)
                 .add_modifier(Modifier::BOLD),
         ),
-        Span::styled("▓", Style::default().fg(mix(color, background, 0.25)).bg(background)),
-        Span::styled("▒", Style::default().fg(mix(color, background, 0.5)).bg(background)),
-        Span::styled("░ ", Style::default().fg(mix(color, background, 0.75)).bg(background)),
+        Span::styled(
+            "▓",
+            Style::default()
+                .fg(mix(color, background, 0.25))
+                .bg(background),
+        ),
+        Span::styled(
+            "▒",
+            Style::default()
+                .fg(mix(color, background, 0.5))
+                .bg(background),
+        ),
+        Span::styled(
+            "░ ",
+            Style::default()
+                .fg(mix(color, background, 0.75))
+                .bg(background),
+        ),
     ]
 }
 

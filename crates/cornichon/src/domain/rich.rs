@@ -223,7 +223,10 @@ fn attr(tag: &str, name: &str) -> Option<String> {
         return match value.chars().next() {
             Some(quote @ ('"' | '\'')) => {
                 let inner = value.get(1..)?;
-                inner.find(quote).and_then(|end| inner.get(..end)).map(decode_entities)
+                inner
+                    .find(quote)
+                    .and_then(|end| inner.get(..end))
+                    .map(decode_entities)
             }
             Some(_) => {
                 let end = value.find(char::is_whitespace).unwrap_or(value.len());
@@ -769,7 +772,10 @@ mod tests {
 
     #[test]
     fn hidden_tags_are_hidden() {
-        let lines = parse(r#"<style>p{}</style><p>see<attachment id="a"></attachment></p>"#, true);
+        let lines = parse(
+            r#"<style>p{}</style><p>see<attachment id="a"></attachment></p>"#,
+            true,
+        );
         assert_eq!(texts(&lines), ["see"]);
     }
 
@@ -828,7 +834,16 @@ mod tests {
 
     #[test]
     fn malformed_input_never_panics() {
-        for input in ["<", "&", "&#xZZ;", "<a href=", "<<>>", "&#99999999999;", "<p", "é&é"] {
+        for input in [
+            "<",
+            "&",
+            "&#xZZ;",
+            "<a href=",
+            "<<>>",
+            "&#99999999999;",
+            "<p",
+            "é&é",
+        ] {
             let lines = parse(input, true);
             for line in &lines {
                 let _ = wrap(line, 1);

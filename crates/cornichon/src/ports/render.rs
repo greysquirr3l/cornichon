@@ -10,7 +10,7 @@
 //! # Note on `Widget` vs `WidgetRef`
 //!
 //! ratatui 0.30 has both [`Widget`] (stable, takes `self` by value) and
-//! [`WidgetRef`](ratatui::widgets::WidgetRef) (gated behind the
+//! `WidgetRef` (gated behind the
 //! `unstable-widget-ref` feature). cornichon ships menus that own their
 //! state, so we implement `Widget for &Menu` — the stable pattern that
 //! lets consumers render without depending on unstable ratatui features.
