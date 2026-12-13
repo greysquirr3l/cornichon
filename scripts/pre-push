@@ -1,0 +1,105 @@
+#!/usr/bin/env bash
+# Pre-push hook for cornichon.
+#
+# Runs the checks CI runs, so a green push locally means a green build
+# on the pull request. The commands come from .github/workflows/ci.yml:
+#
+#   cargo fmt --all -- --check           formatting
+#   cargo l --workspace --all-targets     strict clippy (the project alias)
+#   cargo test --workspace --all-targets  tests
+#   cargo test --workspace --doc          doctests
+#   cargo deny --all-features check        supply chain
+#
+# Why pre-push and not pre-commit: a pre-commit hook runs before the
+# commit is made, so a formatter that rewrites files cannot be used
+# there without silently amending what the author staged. Pre-push
+# runs after the commit exists, so a check is a check — it reports, it
+# does not rewrite. The fix is to run the formatter and
+# `git commit --amend`, and the author stays in control of what lands
+# in the history.
+#
+# A check that cannot run is skipped, not failed. A machine without
+# cargo-deny installed is not a broken repository, and refusing to push
+# there would only teach people to reach for --no-verify, which
+# disables the checks that do matter.
+#
+# Portable by construction: no path that is right on one machine and
+# wrong on the next. The same file runs on macOS and on Linux.
+
+set -uo pipefail
+
+REPO_ROOT="$(git rev-parse --show-toplevel 2>/dev/null)" || exit 0
+cd "$REPO_ROOT" || exit 0
+
+failed=0
+
+note() { printf '\n\033[1m→ %s\033[0m\n' "$1"; }
+good() { printf '  \033[32m✓ %s\033[0m\n' "$1"; }
+warn() { printf '  \033[33m! %s\033[0m\n' "$1"; }
+bad()  { printf '  \033[31m✗ %s\033[0m\n' "$1"; }
+
+# Run one check.
+#
+#   $1  the label the reader sees
+#   $2  the command to run
+#   $3  the tool that must be present for the check to run; when it is
+#       absent the check is skipped. It defaults to the first word of
+#       the command, which is right for almost every case.
+run_check() {
+    local label="$1"
+    local command="$2"
+    local tool="${3:-${2%% *}}"
+
+    if ! command -v "$tool" >/dev/null 2>&1; then
+        warn "$label — '$tool' is not installed, skipping"
+        return 0
+    fi
+
+    local output
+    if output="$(eval "$command" 2>&1)"; then
+        good "$label"
+    else
+        bad "$label"
+        printf '%s\n' "$output" | sed 's/^/    /'
+        failed=1
+    fi
+}
+
+if ! command -v cargo >/dev/null 2>&1; then
+    warn "cargo is not installed, skipping the push checks"
+    exit 0
+fi
+
+if [ ! -f Cargo.toml ]; then
+    # These checks are this project's checks. In a repository that is
+    # not a Rust project they have nothing to say, and a hook that
+    # fails where it has nothing to check only teaches people to
+    # reach for --no-verify.
+    warn "not a Rust project, skipping the push checks"
+    exit 0
+fi
+
+note "formatting"
+run_check "cargo fmt --all -- --check" "cargo fmt --all -- --check" "cargo"
+
+note "lint"
+# CI lints with -D warnings and without sccache; mirror both so the
+# local verdict and the CI verdict agree.
+run_check "cargo l --workspace --all-targets" \
+          "RUSTC_WRAPPER= SCCACHE_DISABLE=1 cargo l --workspace --all-targets" "cargo"
+
+note "tests"
+run_check "cargo test --workspace --all-targets" "cargo test --workspace --all-targets" "cargo"
+run_check "cargo test --workspace --doc" "cargo test --workspace --doc" "cargo"
+
+note "supply chain"
+run_check "cargo deny --all-features check" "cargo deny --all-features check" "cargo-deny"
+
+if [ "$failed" -ne 0 ]; then
+    printf '\n\033[31mpush blocked\033[0m — the checks above did not pass.\n'
+    printf 'They are the same checks CI runs, so this push would have failed there.\n'
+    exit 1
+fi
+
+printf '\n\033[32mpush checks passed\033[0m\n'
+exit 0

@@ -24,3 +24,13 @@ book/book/
 .mcp.json
 site/public/favicon.svg
 site/src/assets/houston.webp
+
+# Git hooks — local working copies.
+#
+# scripts/ holds the tracked hooks. They are OS-agnostic: the same file
+# runs on macOS and on Linux, so there is no per-OS variant to keep in
+# step. The copy that actually runs is installed per machine into
+# .git/hooks/, which git does not track; a machine that needs a
+# different copy keeps it as scripts/<hook>.local, which is ignored.
+.git/hooks/
+scripts/*.local
