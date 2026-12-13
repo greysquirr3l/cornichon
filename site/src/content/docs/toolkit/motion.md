@@ -1,4 +1,10 @@
-# Motion
+---
+title: "Toolkit · Motion"
+description: "Animation as a pure function of time: motion levels, density, and easing."
+sidebar:
+  group: Toolkit
+  order: 3
+---
 
 ## Animation is a function of time
 

@@ -1,4 +1,10 @@
-# Text
+---
+title: "Toolkit · Text"
+description: "Rich text from HTML, a multi-line TextEditor, and :shortcode: emoji."
+sidebar:
+  group: Toolkit
+  order: 5
+---
 
 ## Rich text
 

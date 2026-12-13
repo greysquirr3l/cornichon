@@ -1,4 +1,10 @@
-# Palettes & colour
+---
+title: "Toolkit · Palettes and colour"
+description: "Six complete palettes, gradients, per-person colours, and the 256-colour fallback."
+sidebar:
+  group: Toolkit
+  order: 2
+---
 
 A `Theme` colours one menu. A `Palette` colours a whole interface:
 

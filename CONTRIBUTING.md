@@ -43,8 +43,9 @@ in the right place — that's the whole workflow.
    `application/mod.rs`, `lib.rs`, and `prelude` if it's a common-public
    surface (a widget is; a private helper isn't).
 
-7. **Wire the book.** Add a chapter under
-   `book/src/widgets/` and link it from `book/src/SUMMARY.md`.
+7. **Wire the docs.** Add a page under
+   `site/src/content/docs/widgets/`, give it frontmatter with its
+   sidebar group and order, and it appears in the sidebar.
 
 8. **Verify.** Run `cargo l --workspace --all-targets` and
    `cargo test --workspace`. Both must be green before opening a PR.
@@ -106,13 +107,13 @@ yet in the public API).
 ## Running the docs locally
 
 ```bash
-mdbook serve book       # http://localhost:3000
-mdbook build book       # outputs to book/book/
+cd site && pnpm install && pnpm dev    # http://localhost:4321
+cd site && pnpm build                  # outputs to site/dist/
 ```
 
-If you don't have mdbook yet, `cargo install mdbook --locked`. Or run
-the wrapper: `cargo book serve` (uses the workspace-level `tools/mdbook`
-binary so you don't need to remember the exact `mdbook` invocation).
+The docs live in `site/` as Astro Starlight content under
+`site/src/content/docs/`. Each page is a Markdown file with
+frontmatter for its title and sidebar position.
 
 ## Code review checklist
 

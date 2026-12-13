@@ -1,4 +1,10 @@
-# Transitions
+---
+title: "Toolkit · Transitions"
+description: "tachyonfx presets behind the fx feature."
+sidebar:
+  group: Toolkit
+  order: 6
+---
 
 Enable the `fx` feature:
 

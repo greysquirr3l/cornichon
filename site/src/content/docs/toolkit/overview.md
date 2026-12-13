@@ -1,4 +1,10 @@
-# The toolkit
+---
+title: "Toolkit · Overview"
+description: "The parts around the menus: palettes, motion, widgets, text, and transitions."
+sidebar:
+  group: Toolkit
+  order: 1
+---
 
 cornichon started as a set of menus. The toolkit is everything around them:
 the parts that make a whole terminal interface feel designed rather than
@@ -6,11 +12,11 @@ assembled.
 
 | Area | What you get |
 | --- | --- |
-| [Palettes & colour](./palettes.md) | Six complete palettes, gradients, per-person colours, 256-colour fallback |
-| [Motion](./motion.md) | Motion levels, density, easing — animation as a pure function of time |
-| [Widgets](./widgets.md) | `Pane`, `Splash`, `ToastView`, `KeySheet`, `Bubble`, and painting primitives |
-| [Text](./text.md) | Rich text from HTML, a multi-line `TextEditor`, `:shortcode:` emoji |
-| [Transitions](./transitions.md) | tachyonfx presets behind the `fx` feature |
+| [Palettes & colour](./palettes) | Six complete palettes, gradients, per-person colours, 256-colour fallback |
+| [Motion](./motion) | Motion levels, density, easing — animation as a pure function of time |
+| [Widgets](./widgets) | `Pane`, `Splash`, `ToastView`, `KeySheet`, `Bubble`, and painting primitives |
+| [Text](./text) | Rich text from HTML, a multi-line `TextEditor`, `:shortcode:` emoji |
+| [Transitions](./transitions) | tachyonfx presets behind the `fx` feature |
 
 Run the showcase to see all of it at once:
 
@@ -35,12 +41,12 @@ The toolkit follows the same layering as the menus:
 Most interfaces built on the toolkit draw each frame the same way:
 
 1. Fill the background with `palette.bg`.
-2. Draw panes with [`Pane`](./widgets.md#pane), and their contents.
-3. Run [`flow_border`](./widgets.md#the-flowing-border) over the focused pane.
-4. Draw toasts with [`ToastView`](./widgets.md#toasts).
-5. For a modal, [`dim_area`](./widgets.md#painting) the screen, then draw it.
-6. Start any [transitions](./transitions.md) and process them.
-7. Finally [`quantize`](./palettes.md#terminals-without-24-bit-colour) for
+2. Draw panes with [`Pane`](./widgets#pane), and their contents.
+3. Run [`flow_border`](./widgets#the-flowing-border) over the focused pane.
+4. Draw toasts with [`ToastView`](./widgets#toasts).
+5. For a modal, [`dim_area`](./widgets#painting) the screen, then draw it.
+6. Start any [transitions](./transitions) and process them.
+7. Finally [`quantize`](./palettes#terminals-without-24-bit-colour) for
    terminals without 24-bit colour.
 
 The order matters: the flowing border must run before anything is drawn over

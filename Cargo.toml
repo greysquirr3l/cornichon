@@ -8,7 +8,6 @@ members = [
     "examples/cornichon-shortcuts",
     "examples/cornichon-spinner",
     "examples/cornichon-showcase",
-    "tools/mdbook",
 ]
 
 [workspace.package]

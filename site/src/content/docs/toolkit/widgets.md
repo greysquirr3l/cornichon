@@ -1,4 +1,10 @@
-# Widgets
+---
+title: "Toolkit · Widgets"
+description: "Pane, Splash, ToastView, KeySheet, Bubble, and the painting primitives."
+sidebar:
+  group: Toolkit
+  order: 4
+---
 
 ## Pane
 
