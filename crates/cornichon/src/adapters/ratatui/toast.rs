@@ -28,7 +28,7 @@ use crate::application::toast::{ToastKind, ToastStack};
 use crate::domain::color::mix;
 use crate::domain::motion::{Motion, ease_out_cubic};
 use crate::domain::palette::Palette;
-use crate::domain::text::truncate;
+use crate::domain::text::{truncate, wrap};
 
 /// How long a toast takes to slide in, in seconds.
 const SLIDE: f32 = 0.3;
@@ -111,8 +111,10 @@ impl Widget for ToastView<'_> {
                 .saturating_sub(width + 2)
                 .saturating_add(offset);
             let shown = area.right().saturating_sub(x).min(width);
-            let body = truncate(&toast.body, usize::from(width.saturating_sub(4)));
-            let height = if body.is_empty() { 3 } else { 4 };
+            // The body is wrapped, not cut: a message that is too long
+            // for the toast gets another line rather than an ellipsis.
+            let body = wrap(&toast.body, usize::from(width.saturating_sub(4)));
+            let height = 3u16.saturating_add(u16::try_from(body.len()).unwrap_or(u16::MAX));
             if shown < 4 || y + height > area.bottom() {
                 continue;
             }
@@ -139,9 +141,9 @@ impl Widget for ToastView<'_> {
                         .add_modifier(Modifier::BOLD),
                 ),
             ])];
-            if !body.is_empty() {
+            for line in &body {
                 lines.push(Line::from(Span::styled(
-                    format!("  {body}"),
+                    format!("  {line}"),
                     Style::default().fg(fg(palette.muted)),
                 )));
             }
@@ -181,6 +183,22 @@ mod tests {
         let text = screen(&buf);
         assert!(text.contains("✖ Not sent"), "{text}");
         assert!(text.contains("offline"));
+    }
+
+    #[test]
+    fn a_long_body_is_wrapped_and_not_cut() {
+        let now = Instant::now();
+        let mut stack = ToastStack::default();
+        let body = "the app registration has not been given Chat.Read.All — the service says: \
+                    Missing role permissions on the request. API requires one of \
+                    'Chat.Read.All, Chat.ReadWrite.All'. Roles on the request ''.";
+        stack.push(ToastKind::Error, "Something went wrong", body, now);
+        let area = Rect::new(0, 0, 80, 20);
+        let mut buf = Buffer::empty(area);
+        ToastView::new(&stack, &VENOM, now + Duration::from_secs(1)).render(area, &mut buf);
+        let text = screen(&buf);
+        assert!(text.contains("Chat.ReadWrite.All"), "{text}");
+        assert!(text.contains("Roles on the request"), "{text}");
     }
 
     #[test]

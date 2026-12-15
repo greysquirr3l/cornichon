@@ -20,6 +20,18 @@ Versioning].
 - `CHANGELOG.md` is a real file again, rather than a symlink into the
   deleted book tree.
 
+### Added
+
+- `domain::text::wrap` breaks a text into lines of a given number of
+  cells, for the places that need a paragraph rather than a single line.
+
+### Fixed
+
+- A toast body is wrapped, not cut. A message longer than the toast
+  width was cut short with an ellipsis, so an error could not be read.
+  The body now takes as many lines as it needs, and the toast grows to
+  fit it.
+
 ## [0.2.0] — 2026-12-11
 
 cornichon grows from a menu library into a terminal-UI toolkit.

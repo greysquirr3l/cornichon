@@ -31,6 +31,73 @@ pub fn truncate(text: &str, width: usize) -> String {
     out
 }
 
+/// Break `text` into lines of at most `width` cells.
+///
+/// Words are kept whole where they fit. A word longer than the width is
+/// cut into pieces that fit, so no line is ever wider than it should
+/// be and nothing is lost.
+///
+/// ```
+/// use cornichon::domain::text::wrap;
+///
+/// assert_eq!(wrap("hello there world", 6), vec!["hello", "there", "world"]);
+/// assert_eq!(wrap("a b", 10), vec!["a b"]);
+/// ```
+pub fn wrap(text: &str, width: usize) -> Vec<String> {
+    if width == 0 {
+        return Vec::new();
+    }
+    let mut lines = Vec::new();
+    for paragraph in text.split('\n') {
+        let mut line = String::new();
+        let mut used = 0;
+        for word in paragraph.split_whitespace() {
+            for piece in pieces(word, width) {
+                let w = piece.width();
+                if used == 0 {
+                    line = piece;
+                    used = w;
+                } else if used + 1 + w <= width {
+                    line.push(' ');
+                    line.push_str(&piece);
+                    used += 1 + w;
+                } else {
+                    lines.push(std::mem::take(&mut line));
+                    line = piece;
+                    used = w;
+                }
+            }
+        }
+        if !line.is_empty() {
+            lines.push(line);
+        }
+    }
+    lines
+}
+
+/// A word cut into pieces of at most `width` cells.
+fn pieces(word: &str, width: usize) -> Vec<String> {
+    if width == 0 {
+        return vec![word.to_string()];
+    }
+    let mut out = Vec::new();
+    let mut current = String::new();
+    let mut used = 0;
+    for ch in word.chars() {
+        let w = ch.width().unwrap_or(0);
+        if used + w > width {
+            out.push(std::mem::take(&mut current));
+            used = 0;
+        }
+        current.push(ch);
+        used += w;
+    }
+    if !current.is_empty() {
+        out.push(current);
+    }
+    out
+}
+
 /// Two cells of initials for a name: the first letters of the first two
 /// words, or the first two letters of a single word, upper-cased.
 ///
@@ -96,6 +163,14 @@ mod tests {
         assert_eq!(initials(""), "? ");
         assert_eq!(initials("x"), "X ");
         assert_eq!(initials("東京 大阪").width(), 2);
+    }
+
+    #[test]
+    fn wrapping_keeps_every_word() {
+        assert_eq!(wrap("hello there world", 6), vec!["hello", "there", "world"]);
+        assert_eq!(wrap("a b", 10), vec!["a b"]);
+        assert_eq!(wrap("", 10), Vec::<String>::new());
+        assert!(wrap("supercalifragilistic", 5).iter().all(|l| l.width() <= 5));
     }
 
     #[test]
