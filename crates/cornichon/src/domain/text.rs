@@ -167,10 +167,17 @@ mod tests {
 
     #[test]
     fn wrapping_keeps_every_word() {
-        assert_eq!(wrap("hello there world", 6), vec!["hello", "there", "world"]);
+        assert_eq!(
+            wrap("hello there world", 6),
+            vec!["hello", "there", "world"]
+        );
         assert_eq!(wrap("a b", 10), vec!["a b"]);
         assert_eq!(wrap("", 10), Vec::<String>::new());
-        assert!(wrap("supercalifragilistic", 5).iter().all(|l| l.width() <= 5));
+        assert!(
+            wrap("supercalifragilistic", 5)
+                .iter()
+                .all(|l| l.width() <= 5)
+        );
     }
 
     #[test]
