@@ -3,8 +3,9 @@ dist/
 # generated types
 .astro/
 
-# dependencies
-node_modules/
+# dependencies. The trailing slash would miss the symlink a checkout on
+# some machines has, so it is written without one.
+node_modules
 
 # logs
 npm-debug.log*

@@ -9,7 +9,9 @@ reference_projects/
 
 .claude/
 .coraline/
-target/
+# The build directory. The trailing slash matches a directory but not the
+# symlink a checkout on some machines has, so it is written without one.
+target
 docs/dev/
 
 tasks/
