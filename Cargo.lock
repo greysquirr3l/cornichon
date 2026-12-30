@@ -278,7 +278,7 @@ dependencies = [
 
 [[package]]
 name = "cornichon"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "criterion",
  "crossterm",
@@ -290,7 +290,7 @@ dependencies = [
 
 [[package]]
 name = "cornichon-choice"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "anyhow",
  "cornichon",
@@ -300,7 +300,7 @@ dependencies = [
 
 [[package]]
 name = "cornichon-picker"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "anyhow",
  "cornichon",
@@ -310,7 +310,7 @@ dependencies = [
 
 [[package]]
 name = "cornichon-shortcuts"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "anyhow",
  "cornichon",
@@ -320,7 +320,7 @@ dependencies = [
 
 [[package]]
 name = "cornichon-showcase"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "anyhow",
  "cornichon",
@@ -330,7 +330,7 @@ dependencies = [
 
 [[package]]
 name = "cornichon-slash"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "anyhow",
  "cornichon",
@@ -340,7 +340,7 @@ dependencies = [
 
 [[package]]
 name = "cornichon-spinner"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "anyhow",
  "cornichon",

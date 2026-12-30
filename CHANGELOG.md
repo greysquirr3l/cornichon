@@ -9,8 +9,17 @@ Versioning].
 
 ## [Unreleased]
 
+## [0.2.1] — 2026-12-30
+
+The toast grows to fit what it has to say, and the mdBook is gone: the
+Starlight site is the only documentation surface there is.
+
 ### Changed
 
+- The splash's rain draws mostly from Latin glyphs, with the half-width
+  katakana kept to a minority. A terminal whose font has none of them
+  falls back to another face for them, so the splash looked different
+  on every machine. The Latin glyphs are in every font.
 - **The mdBook is retired.** The Starlight site at
   <https://greysquirr3l.github.io/cornichon/> is the only published
   documentation surface. The `book/` tree, the mdBook build workflow, the
@@ -237,5 +246,6 @@ Per the project-level standards file at `AGENTS.md`:
 - ✅ Pure-domain state machines, no `Instant::now` inside the library
 
 [Unreleased]: #unreleased
+[0.2.1]: #021--2026-12-30
 [0.2.0]: #020--2026-12-11
 [0.1.0]: #010--2026-08-31
